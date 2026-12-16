@@ -39,7 +39,7 @@ void main() {
     expect(result.diagnostics, isEmpty);
     await write(
       'analysis_options.yaml',
-      'analyzer:\n  language:\n    strict-casts: true\n',
+      'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
     );
     for (final GeneratedFile file in result.files) {
       await write(file.relativePath, file.content);

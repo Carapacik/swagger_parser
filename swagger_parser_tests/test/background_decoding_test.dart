@@ -97,7 +97,7 @@ void main() {
     final baseUrl = 'http://127.0.0.1:${server.port}';
     await write(
       'analysis_options.yaml',
-      'analyzer:\n  language:\n    strict-casts: true\n',
+      'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
     );
     for (final DtoSerializer serializer in DtoSerializer.values) {
       for (final HttpClientBackend backend in HttpClientBackend.values) {

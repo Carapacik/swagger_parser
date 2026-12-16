@@ -33,7 +33,7 @@ void main() {
 
     await write(
       'analysis_options.yaml',
-      'analyzer:\n  language:\n    strict-casts: true\n',
+      'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
     );
     const base = '../swagger_parser/test/fixtures/operation_filters';
     final CliConfig config = await CliConfig.load(

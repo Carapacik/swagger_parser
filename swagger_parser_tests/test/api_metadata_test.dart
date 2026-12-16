@@ -35,7 +35,7 @@ void main() {
 
     await write(
       'analysis_options.yaml',
-      'analyzer:\n  language:\n    strict-casts: true\n',
+      'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
     );
     for (final family in ['v2', 'v3_2', 'collisions', 'empty', 'filtered']) {
       for (final HttpClientBackend backend in HttpClientBackend.values) {
