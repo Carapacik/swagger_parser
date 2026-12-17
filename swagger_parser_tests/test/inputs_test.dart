@@ -43,8 +43,9 @@ void main() {
       final Map<String, String> json = await sources();
       await dart(['run', 'swagger_parser', '-f', '${dir.path}/config.yaml']);
       expect(await sources(), json);
-      await File('${dir.path}/analysis_options.yaml')
-          .writeAsString('analyzer:\n  language:\n    strict-casts: true\n');
+      await File('${dir.path}/analysis_options.yaml').writeAsString(
+        'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
+      );
       await File('${dir.path}/main.dart').writeAsString(_driver);
       await dart(['run', 'build_runner', 'build']);
       await dart(['analyze', dir.path]);

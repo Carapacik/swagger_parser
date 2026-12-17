@@ -33,7 +33,7 @@ class StationInput {
 
   static Object? _write_enabled(bool value) => value;
 
-  static Object? _presentValue(Map json, String key) =>
+  static Object? _presentValue(Map<Object?, Object?> json, String key) =>
       json.containsKey(key) ? (value: json[key]) : null;
 
   Map<String, Object?> toJson() => _$StationInputToJson(this);

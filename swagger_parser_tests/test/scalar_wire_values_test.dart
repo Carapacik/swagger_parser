@@ -42,7 +42,7 @@ void main() {
 
     await write(
       'analysis_options.yaml',
-      'analyzer:\n  language:\n    strict-casts: true\n',
+      'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
     );
     for (final (scenario, fixture) in [
       ('dates', 'scalar_formats/dates'),

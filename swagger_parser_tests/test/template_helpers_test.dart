@@ -37,7 +37,7 @@ void main() {
 
       await write(
         'analysis_options.yaml',
-        'analyzer:\n  language:\n    strict-casts: true\n',
+        'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
       );
       const base = '../swagger_parser_templates/test/fixtures/pagination';
       final runner = SwaggerParserRunner(

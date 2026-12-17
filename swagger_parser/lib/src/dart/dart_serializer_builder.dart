@@ -403,7 +403,7 @@ final class _SerializerBuilder(
               ..static = true
               ..returns = _jsonValue
               ..requiredParameters.addAll([
-                _arg('json', cb.refer('Map')),
+                _arg('json', cb.refer('Map<Object?, Object?>')),
                 _arg('key', cb.refer('String')),
               ])
               ..lambda = true
@@ -434,7 +434,7 @@ final class _SerializerBuilder(
               ..returns = _jsonValue
               ..lambda = true
               ..requiredParameters.addAll([
-                _arg('map', cb.refer('Map')),
+                _arg('map', cb.refer('Map<Object?, Object?>')),
                 _arg('_', cb.refer('String')),
               ])
               ..body = const cb.Code(

@@ -5,6 +5,9 @@
 * Adds `generation.optional_null_handling` for all four DTO serializers.
   Set it to `treat_as_missing` to decode null as an absent key for optional
   non-nullable properties. The default is `reject`.
+* Fixes the raw `Map` parameter in the `_extras` and `_presentValue` helpers of
+  json_serializable and Freezed models. Generated models now pass `strict-raw-types`
+  ([#505](https://github.com/Carapacik/swagger_parser/issues/505)).
 
 ## 2.4.0
 
