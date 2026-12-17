@@ -887,8 +887,11 @@ OpenAPI 3.x ignores this extension and uses its version-defined nullable rules.
 
 Optional DTO properties with a schema `default` use that value in the constructor
 and when a JSON key is absent. Explicit null stays null for nullable properties.
-Non-nullable properties reject explicit JSON null. Required properties stay
-required, even when their schema has a default.
+By default, non-nullable properties reject explicit JSON null. If a server
+sends null for omitted optional non-nullable properties, set
+[`generation.optional_null_handling`](CONFIGURATION.md#generationoptional_null_handling)
+to `treat_as_missing`. All four serializers then use the same value as for
+an absent key. Required properties stay required, even with a schema default.
 
 ```dart
 class const Example({

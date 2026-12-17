@@ -304,6 +304,7 @@ final class _SerializerBuilder(
         );
       }
 
+      final omitNullKeys = <String>{};
       for (final DartFieldModel field in dto.fields) {
         if (field.fixedValue != null) {
           c.methods.add(
@@ -319,12 +320,18 @@ final class _SerializerBuilder(
         }
         final String key = field.wireName ?? field.name;
         final bool wrapped = json.wrappedTypes.contains(field.type.symbol);
+        final bool nullAsMissing = json.treatsNullAsMissing(field);
+        // These converters distinguish a present null from an absent key.
+        if (nullAsMissing && (field.defaultValue != null || wrapped)) {
+          omitNullKeys.add(key);
+        }
         final bool distinguishNull =
             field.tracksPresence || (!field.isRequired && wrapped);
         final options = [
           if (key != field.name) 'name: ${_literal(key)}',
           if (field.isRequired) 'required: true',
-          if (!field.acceptsNull && !wrapped) 'disallowNullValue: true',
+          if (!field.acceptsNull && !wrapped && !nullAsMissing)
+            'disallowNullValue: true',
           if (!field.isRequired &&
               field.defaultValue == null &&
               !distinguishNull)
@@ -460,10 +467,16 @@ final class _SerializerBuilder(
         for (final field in dto.fields)
           if (field.fixedValue != null) field.wireName ?? field.name,
       };
-      final input = excluded.isEmpty
+      final filters = [
+        if (excluded.isNotEmpty)
+          "!const <String>{${excluded.map(_literal).join(',')}}.contains(entry.key)",
+        if (omitNullKeys.isNotEmpty)
+          "(entry.value != null || !const <String>{${omitNullKeys.map(_literal).join(',')}}.contains(entry.key))",
+      ];
+      final input = filters.isEmpty
           ? 'json'
-          : "{for (final entry in json.entries) if (!const <String>{${excluded.map(_literal).join(',')}}.contains(entry.key)) entry.key: entry.value}";
-      final String checks = _fixedChecks(dto);
+          : "{for (final entry in json.entries) if (${filters.join(' && ')}) entry.key: entry.value}";
+      final String checks = _fixedChecks(dto, json);
       final decode = '_\$${name}FromJson($input)';
       final List<String> fixedEntries = [
         for (final field in dto.fields)

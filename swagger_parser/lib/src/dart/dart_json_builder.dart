@@ -12,9 +12,16 @@ final class _JsonBuilder(
   final Set<String> objectTypes,
   final Set<String> wrappedTypes, {
   required final bool matchIntegers,
+  final OptionalNullHandling optionalNullHandling = OptionalNullHandling.reject,
   final Set<String> qualified = const {},
 }) {
   bool usesIntegerReader = false;
+
+  bool treatsNullAsMissing(DartFieldModel field) =>
+      optionalNullHandling == OptionalNullHandling.treatAsMissing &&
+      !field.isRequired &&
+      !field.acceptsNull;
+
   void addParameters(DartDtoModel dto, cb.ConstructorBuilder constructor) {
     if (dto.extraValueType != null) {
       constructor.optionalParameters.add(
@@ -82,7 +89,7 @@ final class _JsonBuilder(
         ),
       );
     }
-    final body = StringBuffer(_fixedChecks(dto));
+    final body = StringBuffer(_fixedChecks(dto, this));
     final args = <String>[];
     String? extraArgument;
     final entries = <String>[];
@@ -109,7 +116,9 @@ final class _JsonBuilder(
         entries.add('$key: ${_literal(fixed.value)}');
         continue;
       }
-      final present = 'json.containsKey($key)';
+      final present = treatsNullAsMissing(field)
+          ? 'json[$key] != null'
+          : 'json.containsKey($key)';
       if (field.isRequired &&
           (field.acceptsNull || wrappedTypes.contains(field.type.symbol))) {
         body.writeln(

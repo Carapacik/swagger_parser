@@ -232,6 +232,17 @@ void main() {
     }
   });
 
+  test('rejects invalid optional null handling modes', () {
+    for (final Object? value in [true, 1, 'allow', null]) {
+      expect(
+        () => PipelineConfig.fromMap({
+          'generation': {'optional_null_handling': value},
+        }),
+        throwsFormatException,
+      );
+    }
+  });
+
   test('loads defaults and per-input overrides from JSON and YAML', () async {
     expect(const GenerationConfig().inferMissingRequired, false);
     expect(const GenerationConfig().usePresenceRecords, false);
@@ -241,6 +252,10 @@ void main() {
       );
       expect(defaults.generation.inferMissingRequired, false);
       expect(defaults.generation.usePresenceRecords, false);
+      expect(
+        defaults.generation.optionalNullHandling,
+        OptionalNullHandling.reject,
+      );
       final CliConfig disabled = await CliConfig.load(
         configPath: 'test/fixtures/required_inference/config_false.$ext',
       );
@@ -254,6 +269,10 @@ void main() {
         true,
       ]);
       expect(inputs.map((c) => c.generation.usePresenceRecords), [true, false]);
+      expect(inputs.map((c) => c.generation.optionalNullHandling), [
+        OptionalNullHandling.reject,
+        OptionalNullHandling.treatAsMissing,
+      ]);
       await expectLater(
         CliConfig.load(
           configPath:

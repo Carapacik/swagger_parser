@@ -39,11 +39,30 @@ void main() {
     expect(config.value('page_width'), 80);
     expect(config.value('generate_docs'), isTrue);
     expect(config.value('infer_missing_required'), isFalse);
+    expect(config.value('optional_null_handling'), 'reject');
     expect(config.value('include_null_parameters'), isFalse);
     expect(config.value('delimited_query_array_explode'), 'reject');
     expect(config.parseConfig.maxDepth, 128);
     expect(config.parseConfig.captureSourceLocations, isTrue);
     expect(config.parseConfig.unknownFields, UnknownFieldPolicy.preserve);
+  });
+
+  test('maps optional null handling from the form to generation', () {
+    final EditorConfig config = EditorConfig.defaults().withValue(
+      'optional_null_handling',
+      'treat_as_missing',
+    );
+    expect(
+      EditorConfig.parse(config.yaml)
+          .pipelineConfig
+          .generation
+          .optionalNullHandling,
+      OptionalNullHandling.treatAsMissing,
+    );
+    expect(
+      () => config.withValue('optional_null_handling', 'allow'),
+      throwsFormatException,
+    );
   });
 
   test('edits and validates delimited query array handling', () {

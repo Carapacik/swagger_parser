@@ -129,12 +129,12 @@ void main() {
   test('exposes required and nullable policies to templates', () {
     final generator = DartGenerator(
       renderer: MustacheSourceRenderer({
-        'models': '// {{options.inferMissingRequired}} {{options.usePresenceRecords}}',
+        'models': '// {{options.inferMissingRequired}} {{options.usePresenceRecords}} {{options.optionalNullHandling}}',
       }),
     );
     expect(
       generator.generate(model).files.single.content,
-      contains('// false false'),
+      contains('// false false reject'),
     );
     expect(
       generator
@@ -142,13 +142,14 @@ void main() {
             model,
             config: const GenerationConfig(
               inferMissingRequired: true,
+              optionalNullHandling: OptionalNullHandling.treatAsMissing,
               usePresenceRecords: true,
             ),
           )
           .files
           .single
           .content,
-      contains('// true true'),
+      contains('// true true treatAsMissing'),
     );
   });
 

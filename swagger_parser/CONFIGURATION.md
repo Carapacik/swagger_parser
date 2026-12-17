@@ -64,6 +64,7 @@ swagger_parser:
     include_null_parameters: false
     delimited_query_array_explode: reject
     infer_missing_required: false
+    optional_null_handling: reject
     use_presence_records: false
     generate_validators: false
     stream_binary_responses: false
@@ -1173,6 +1174,31 @@ disables inference. Swagger 2.0 and OpenAPI 3.0 reject that empty list; use fals
 Refs, allOf, and inherited defaults participate. Core documents and HTTP
 parameter/body required flags stay unchanged. Validators use effective required keys.
 
+### `generation.optional_null_handling`
+
+Controls how all four serializers decode explicit JSON null in optional
+non-nullable DTO properties. The default is `reject`.
+
+```yaml
+generation:
+  optional_null_handling: treat_as_missing
+```
+
+For an optional string `name` and an optional integer `limit` with default
+`20`, both non-nullable, decoding `{"name": null, "limit": null}` gives:
+
+| Mode | Result |
+| --- | --- |
+| `reject` | Decoding fails. |
+| `treat_as_missing` | The DTO has `name == null` and `limit == 20`. Its JSON is `{"limit": 20}`. |
+
+The Dart API uses
+`GenerationConfig(optionalNullHandling: OptionalNullHandling.treatAsMissing)`.
+Required properties, including inferred ones, follow their schema.
+Nullable properties keep explicit null even when they have a default.
+The option applies during DTO decoding. Union selection, collection elements,
+additional properties, and HTTP parameters keep their own rules.
+
 ### `generation.use_presence_records`
 
 For optional nullable name without a schema default:
@@ -1207,7 +1233,7 @@ All serializers follow this contract. Required nullable fields stay required
 T?. Defaulted nullable fields stay T?: omission applies the default, explicit
 null stays null, and both values are written. List items, map values, and raw
 bodies do not become records. Optional non-nullable fields can use T? for
-absence but still reject explicit JSON null.
+absence. By default, they reject explicit JSON null.
 
 ### `generation.generate_validators`
 
