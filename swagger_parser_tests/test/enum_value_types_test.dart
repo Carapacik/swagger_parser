@@ -36,7 +36,7 @@ void main() {
 
     await write(
       'analysis_options.yaml',
-      'analyzer:\n  language:\n    strict-casts: true\n',
+      'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
     );
     final SchemaSource source = await const FileSchemaSourceLoader().loadPath(
       '../swagger_parser/test/fixtures/enum_values/value_types.yaml',

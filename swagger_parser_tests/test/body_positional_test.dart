@@ -33,7 +33,7 @@ void main() {
 
     await write(
       'analysis_options.yaml',
-      'analyzer:\n  language:\n    strict-casts: true\n',
+      'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
     );
     for (final HttpClientBackend backend in HttpClientBackend.values) {
       for (final ResponseMode mode in ResponseMode.values) {

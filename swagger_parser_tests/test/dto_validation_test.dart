@@ -34,7 +34,7 @@ void main() {
 
     await write(
       'analysis_options.yaml',
-      'analyzer:\n  language:\n    strict-casts: true\n',
+      'analyzer:\n  language:\n    strict-casts: true\n    strict-raw-types: true\n',
     );
     for (final version in ['v2', 'v3_0', 'v3_1', 'v3_2']) {
       for (final DtoSerializer serializer in DtoSerializer.values) {

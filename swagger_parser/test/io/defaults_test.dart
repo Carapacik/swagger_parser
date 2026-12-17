@@ -46,6 +46,31 @@ void main() {
     }
   });
 
+  test('types the map parameter of readValue helpers', () async {
+    for (final DtoSerializer serializer in DtoSerializer.values) {
+      for (final version in ['2_0', '3_0', '3_1', '3_2']) {
+        final GenerationResult result = await generate(
+          'defaults_v$version',
+          'json',
+          serializer,
+        );
+        final String source = result.files.map((f) => f.content).join();
+        expect(source, isNot(contains('(Map ')));
+        if (serializer == DtoSerializer.freezed ||
+            serializer == DtoSerializer.jsonSerializable) {
+          expect(
+            source,
+            contains('_presentValue(Map<Object?, Object?> json, String key)'),
+          );
+          expect(
+            source,
+            contains('_extras(Map<Object?, Object?> map, String _)'),
+          );
+        }
+      }
+    }
+  });
+
   test('rejects defaults that cannot initialize the generated type', () async {
     for (final stem in [
       'invalid_type',
