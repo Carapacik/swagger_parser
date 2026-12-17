@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.1.5
 
 * Exposes `optionalNullHandling` in the template options context.
+* Updates the minimum `swagger_parser` version to 2.5.0.
 
 ## 1.1.4
 
