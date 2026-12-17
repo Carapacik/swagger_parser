@@ -42,6 +42,8 @@ to false. Custom client templates must keep optional bodies and form fields name
 
 `options.inferMissingRequired` defaults to false. Fields expose the effective
 `isRequired` value. Core schema objects stay unchanged.
+`options.optionalNullHandling` defaults to `reject`. With `treatAsMissing`,
+decode null as an absent key when both `isRequired` and `acceptsNull` are false.
 `options.usePresenceRecords` defaults to false. Use each field's `tracksPresence`
 value to select a record. Plain optional nullable fields omit null keys.
 

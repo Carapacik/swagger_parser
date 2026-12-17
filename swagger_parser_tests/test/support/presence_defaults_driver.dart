@@ -1,5 +1,43 @@
 import 'package:swagger_parser/swagger_parser.dart';
 
+/// Checks optional non-nullable properties with null treated as absence.
+String optionalNullDriver(String folder) =>
+    '''
+import 'package:test/test.dart';
+import '$folder/api.dart' as api;
+
+void main() {
+  test('omits null optional properties and preserves explicit PATCH nulls', () {
+    const input = {
+      'notes': null,
+      'notesPresent': null,
+      'copyWith': null,
+      'nested': {'inner_value': null, 'notesPresent': null},
+    };
+    expect(api.PatchChanges.fromJson(input).toJson(), {
+      'notes': null,
+      'nested': {'inner_value': null},
+    });
+    expect(api.PatchChanges.fromJson({'nested': null}).toJson(), isEmpty);
+    expect(() => api.PatchChanges.fromJson({'notesPresent': 1}), throwsA(anything));
+  });
+  test('applies defaults only to absent or non-nullable null properties', () {
+    const required = {'id': 's', 'required_name': null};
+    final expected = api.Options2\$Request.fromJson(required).toJson();
+    for (final key in ['limit', 'enabled', 'tags', 'weights', 'status', 'profile', 'count', 'inherited']) {
+      expect(api.Options2\$Request.fromJson({...required, key: null}).toJson(), expected, reason: key);
+    }
+    final dto = api.Options2\$Request.fromJson({...required, 'name': null, 'limit': 0});
+    expect(dto.toJson(), {...expected, 'name': null, 'limit': 0});
+    expect(() => api.Options2\$Request.fromJson({'id': null, 'required_name': null}), throwsA(anything));
+    expect(() => api.Options2\$Request.fromJson({'id': 's'}), throwsA(anything));
+    expect(() => api.Options2\$Request.fromJson({...required, 'tags': [null]}), throwsA(anything));
+    expect(api.Stop.fromJson({'kind': 'rail', 'limit': null, 'name': null}).toJson(),
+        {'kind': 'rail', 'limit': 5, 'name': null});
+  });
+}
+''';
+
 /// Checks field presence, defaults, and encoded PATCH bodies.
 String presenceDefaultsDriver(
   String folder,

@@ -51,6 +51,7 @@ final class EditorConfig._(
     'page_width': _defaults.pageWidth,
     'generate_docs': _defaults.generateDocs,
     'infer_missing_required': _defaults.inferMissingRequired,
+    'optional_null_handling': _wire(_defaults.optionalNullHandling),
     'use_presence_records': _defaults.usePresenceRecords,
     'generate_validators': _defaults.generateValidators,
     'prune_unused_models': _defaults.pruneUnusedModels,
@@ -153,6 +154,7 @@ final class EditorConfig._(
       'serializer': DtoSerializer.values,
       'response_mode': ResponseMode.values,
       'unmatched_union_values': UnknownValueMode.values,
+      'optional_null_handling': OptionalNullHandling.values,
       'delimited_query_array_explode': DelimitedQueryArrayExplodeMode.values,
     }.entries) {
       if (!entry.value.map(_wire).contains(value(entry.key))) {

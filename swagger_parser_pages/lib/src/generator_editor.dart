@@ -512,6 +512,14 @@ class _GeneratorEditorState() extends State<GeneratorEditor> {
                         'infer_missing_required',
                         'Infer missing required fields',
                       ),
+                      _select(
+                        'optional_null_handling',
+                        'Null in optional non-nullable fields',
+                        const {
+                          'reject': 'Reject',
+                          'treat_as_missing': 'Treat as missing',
+                        },
+                      ),
                       _toggle(
                         'use_presence_records',
                         'Preserve absent vs. null',

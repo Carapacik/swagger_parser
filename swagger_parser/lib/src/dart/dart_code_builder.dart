@@ -41,6 +41,7 @@ final class const DefaultDartCodeBuilder() implements DartCodeBuilder {
   cb.Library build(
     DartLibraryModel model, {
     DtoSerializer serializer = DtoSerializer.plain,
+    OptionalNullHandling optionalNullHandling = OptionalNullHandling.reject,
     HttpClientBackend httpClient = HttpClientBackend.retrofit,
     bool bodyPositional = false,
     bool includeNullParameters = false,
@@ -65,6 +66,7 @@ final class const DefaultDartCodeBuilder() implements DartCodeBuilder {
               for (final tuple in model.tuples) tuple.name,
               for (final union in model.structuralUnions) union.name,
             },
+      optionalNullHandling: optionalNullHandling,
       matchIntegers:
           model.matchIntegers ||
           model.structuralUnions.isNotEmpty ||
@@ -400,7 +402,7 @@ cb.Method _fixedGetter(DartFieldModel field) => cb.Method(
     ..body = cb.Code(field.fixedExpression!),
 );
 
-String _fixedChecks(DartDtoModel dto) => dto.fields.map((f) {
+String _fixedChecks(DartDtoModel dto, _JsonBuilder json) => dto.fields.map((f) {
   final String key = _literal(f.wireName ?? f.name);
   final String error = _literal(
     'Invalid discriminator: ${f.wireName ?? f.name}',
@@ -411,7 +413,8 @@ String _fixedChecks(DartDtoModel dto) => dto.fields.map((f) {
   if (f.discriminatorValues.isEmpty) {
     return '';
   }
-  return "if (json.containsKey($key) && ${f.acceptsNull ? 'json[$key] != null && ' : ''}!const <Object>{${f.discriminatorValues.map(_literal).join(',')}}.contains(json[$key])) { throw ArgumentError($error); }";
+  final bool skipNull = f.acceptsNull || json.treatsNullAsMissing(f);
+  return "if (json.containsKey($key) && ${skipNull ? 'json[$key] != null && ' : ''}!const <Object>{${f.discriminatorValues.map(_literal).join(',')}}.contains(json[$key])) { throw ArgumentError($error); }";
 }).join();
 
 cb.Method _checkedToJson(DartDtoModel dto, cb.Method method) {

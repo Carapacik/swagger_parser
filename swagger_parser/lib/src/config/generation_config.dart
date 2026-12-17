@@ -61,6 +61,15 @@ enum UnknownValueMode() {
   preserve,
 }
 
+/// Handles explicit JSON null for optional non-nullable DTO properties.
+enum OptionalNullHandling() {
+  /// Reject explicit null. This is the default.
+  reject,
+
+  /// Decode null as an absent key. Apply the schema default if present.
+  treatAsMissing,
+}
+
 /// Handles query arrays with a delimited style and explode set to true.
 /// OpenAPI does not define this combination.
 enum DelimitedQueryArrayExplodeMode() {
@@ -166,6 +175,10 @@ final class const GenerationConfig({
   /// Infers non-nullable fields without defaults when required is absent.
   /// Defaults to false. Explicit required lists, including empty lists, win.
   final bool inferMissingRequired = false,
+
+  /// Handles null for optional non-nullable properties during JSON decoding.
+  /// Defaults to [OptionalNullHandling.reject].
+  final OptionalNullHandling optionalNullHandling = OptionalNullHandling.reject,
 
   /// Generates explicit DTO validation with field paths. Defaults to false.
   /// Unsupported assertions fail generation. Encoding errors propagate.

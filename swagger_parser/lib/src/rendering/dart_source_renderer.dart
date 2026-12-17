@@ -45,6 +45,7 @@ class const DartSourceRenderer({
         file.model,
         httpClient: config.httpClient,
         serializer: config.serializer,
+        optionalNullHandling: config.optionalNullHandling,
         bodyPositional: config.bodyPositional,
         includeNullParameters: config.includeNullParameters,
         decodeResponsesInBackground: config.decodeResponsesInBackground,

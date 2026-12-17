@@ -38,6 +38,27 @@ void main() {
     );
     const loader = FileSchemaSourceLoader();
     final folders = <String>[];
+    final SchemaSource defaults = await loader.loadPath(
+      '../swagger_parser/test/fixtures/defaults/defaults_v3_1.yaml',
+    );
+    for (final DtoSerializer serializer in DtoSerializer.values) {
+      final folder = 'optional_null_${serializer.name}';
+      folders.add(folder);
+      final GenerationResult result = await const SwaggerParserRunner()
+          .generate(
+            defaults,
+            config: GenerationConfig(
+              serializer: serializer,
+              usePresenceRecords: true,
+              optionalNullHandling: OptionalNullHandling.treatAsMissing,
+            ),
+          );
+      expect(result.diagnostics, isEmpty);
+      for (final GeneratedFile file in result.files) {
+        await write('$folder/${file.relativePath}', file.content);
+      }
+      await write('${folder}_checks.dart', optionalNullDriver(folder));
+    }
     for (final version in ['2_0', '3_0', '3_1', '3_2']) {
       for (final DtoSerializer serializer in DtoSerializer.values) {
         for (final HttpClientBackend backend in HttpClientBackend.values) {

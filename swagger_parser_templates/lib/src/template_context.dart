@@ -103,6 +103,7 @@ Map<String, Object?> _context(
     'includeNullParameters': config.includeNullParameters,
     'delimitedQueryArrayExplode': config.delimitedQueryArrayExplode.name,
     'inferMissingRequired': config.inferMissingRequired,
+    'optionalNullHandling': config.optionalNullHandling.name,
     'usePresenceRecords': config.usePresenceRecords,
     'generateValidators': config.generateValidators,
     'streamBinaryResponses': config.streamBinaryResponses,

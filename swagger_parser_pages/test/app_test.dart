@@ -42,6 +42,12 @@ void main() {
         (tester) async {
           tester.pumpComponent(App(workerUrl: _workerUrl));
           await tester.change(_id('serializer'), value: serializer);
+          if (format == 'yaml') {
+            await tester.change(
+              _id('optional_null_handling'),
+              value: 'treat_as_missing',
+            );
+          }
           await tester.change(_id('root_api_class_name'), value: 'TransitApi');
           final String source = await _fixture('generation_schema.$format');
           await _selectFile(tester, 'schema-file', 'generation_schema.$format');
@@ -74,6 +80,16 @@ void main() {
           final String model = files['stations/models/station.dart']!;
           expect(model, contains('final String? note'));
           expect(model, contains('/// Станция Zürich 🚉'));
+          if (serializer == 'plain') {
+            expect(
+              model,
+              contains(
+                format == 'yaml'
+                    ? 'json["enabled"] != null'
+                    : 'json.containsKey("enabled")',
+              ),
+            );
+          }
           if (serializer == 'freezed') {
             expect(model, contains('required final String name'));
             expect(model, contains('required final String? platform'));

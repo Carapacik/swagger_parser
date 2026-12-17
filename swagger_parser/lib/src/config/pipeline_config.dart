@@ -47,6 +47,7 @@ final class const PipelineConfig({
         'include_null_parameters',
         'delimited_query_array_explode',
         'infer_missing_required',
+        'optional_null_handling',
         'use_presence_records',
         'generate_validators',
         'http_client',
@@ -123,6 +124,11 @@ final class const PipelineConfig({
         inferMissingRequired:
             generation.get<bool>('infer_missing_required') ??
             gen.inferMissingRequired,
+        optionalNullHandling: generation.choice(
+          'optional_null_handling',
+          OptionalNullHandling.values,
+          gen.optionalNullHandling,
+        ),
         generateValidators:
             generation.get<bool>('generate_validators') ??
             gen.generateValidators,

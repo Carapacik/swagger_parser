@@ -1,10 +1,12 @@
 generation:
   infer_missing_required: true
+  optional_null_handling: treat_as_missing
 inputs:
   first:
     input: "v3_2.yaml"
     generation:
       infer_missing_required: false
+      optional_null_handling: reject
       use_presence_records: true
   second:
     input: "v3_2.yaml"
