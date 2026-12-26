@@ -37,7 +37,7 @@ tags:
 externalDocs:
   url: https://example.org/guide
   description: API guide
-paths: {}
+paths: { }
 components:
   securitySchemes:
     queryKey:
@@ -73,7 +73,7 @@ components:
             stations:read: Read stations
         password:
           tokenUrl: https://example.org/password
-          scopes: {}
+          scopes: { }
         clientCredentials:
           tokenUrl: https://example.org/token
           scopes:
@@ -100,6 +100,6 @@ components:
 security:
   - oauth:
       - stations:read
-    headerKey: []
-  - certificate: []
-  - {}
+    headerKey: [ ]
+  - certificate: [ ]
+  - { }

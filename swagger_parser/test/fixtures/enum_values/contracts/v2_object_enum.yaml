@@ -2,7 +2,7 @@
 "info":
   "title": "Enum contracts"
   "version": "1"
-"paths": {}
+"paths": { }
 "consumes":
   - "application/json"
 "produces":

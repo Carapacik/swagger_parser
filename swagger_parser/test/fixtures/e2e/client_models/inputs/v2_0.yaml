@@ -107,7 +107,7 @@ definitions:
             type: array
             items:
               type: string
-            default: []
+            default: [ ]
           address:
             type: object
             additionalProperties: false

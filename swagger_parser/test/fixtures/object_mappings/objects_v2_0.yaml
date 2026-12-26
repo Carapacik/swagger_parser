@@ -7,8 +7,7 @@ paths:
     post:
       operationId: "echoPoint"
       parameters:
-        -
-          name: "body"
+        - name: "body"
           in: "body"
           required: true
           schema:
@@ -100,15 +99,13 @@ definitions:
   AllOfPoint:
     type: "object"
     allOf:
-      -
-        type: "object"
+      - type: "object"
         required:
           - "latitude"
         properties:
           latitude:
             type: "number"
-      -
-        type: "object"
+      - type: "object"
         required:
           - "longitude"
         properties:
@@ -141,11 +138,9 @@ definitions:
         items:
           $ref: "#/definitions/GeoPoint"
         default:
-          -
-            latitude: 0
+          - latitude: 0
             longitude: 0
-          -
-            latitude: 1
+          - latitude: 1
             longitude: 2
       byName:
         type: "object"
@@ -163,16 +158,14 @@ definitions:
     properties:
       station:
         allOf:
-          -
-            $ref: "#/definitions/Station"
+          - $ref: "#/definitions/Station"
         default:
           requiredPoint:
             latitude: 0
             longitude: 0
           requiredId: "unknown"
           points:
-            -
-              latitude: 0
+            - latitude: 0
               longitude: 0
     additionalProperties: false
   Envelope:
@@ -216,5 +209,4 @@ definitions:
         type: "number"
     additionalProperties: false
     allOf:
-      -
-        $ref: "#/definitions/TaggedPlace"
+      - $ref: "#/definitions/TaggedPlace"

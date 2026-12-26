@@ -9,8 +9,7 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "name": "files"
+        - "name": "files"
           "in": "formData"
           "required": true
           "type": "array"
@@ -20,4 +19,4 @@
       "responses":
         "204":
           "description": "Saved."
-"definitions": {}
+"definitions": { }

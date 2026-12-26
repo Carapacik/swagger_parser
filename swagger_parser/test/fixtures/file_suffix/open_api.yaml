@@ -96,10 +96,8 @@
           "type": "string"
     "Vehicle":
       "oneOf":
-        -
-          "$ref": "#/components/schemas/Rail"
-        -
-          "$ref": "#/components/schemas/Bus"
+        - "$ref": "#/components/schemas/Rail"
+        - "$ref": "#/components/schemas/Bus"
       "discriminator":
         "propertyName": "kind"
         "mapping":

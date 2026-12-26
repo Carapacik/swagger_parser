@@ -329,7 +329,7 @@
           "type": "integer"
         "number":
           "type": "number"
-        "free": {}
+        "free": { }
         "word":
           "$ref": "#/components/schemas/Words"
         "signed":

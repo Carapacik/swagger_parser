@@ -13,7 +13,7 @@ paths:
         schema:
           type: string
     get:
-      tags: []
+      tags: [ ]
       responses:
         '200':
           $ref: '#/components/responses/Status'

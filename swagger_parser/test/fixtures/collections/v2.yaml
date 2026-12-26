@@ -2,7 +2,7 @@ swagger: "2.0"
 info:
   title: "Collections and composition"
   version: "1"
-paths: {}
+paths: { }
 definitions:
   ServiceStatusChain:
     "$ref": "sub/status.yaml#/definitions/ServiceStatusChain"
@@ -47,7 +47,7 @@ definitions:
             type: "string"
       untyped:
         type: "object"
-        additionalProperties: {}
+        additionalProperties: { }
       free_values:
         type: "object"
         additionalProperties:

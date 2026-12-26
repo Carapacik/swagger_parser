@@ -58,7 +58,7 @@ definitions:
         $ref: "#/definitions/NullableText"
       refDefault:
         $ref: "#/definitions/Count"
-      unknown: {}
+      unknown: { }
       externalNullable:
         $ref: "external_v2.yaml#/definitions/Nullable"
       externalDefault:
@@ -80,7 +80,7 @@ definitions:
         $ref: "#/definitions/NullableText"
       refDefault:
         $ref: "#/definitions/Count"
-      unknown: {}
+      unknown: { }
       externalNullable:
         $ref: "external_v2.yaml#/definitions/Nullable"
       externalDefault:
@@ -102,7 +102,7 @@ definitions:
         $ref: "#/definitions/NullableText"
       refDefault:
         $ref: "#/definitions/Count"
-      unknown: {}
+      unknown: { }
       externalNullable:
         $ref: "external_v2.yaml#/definitions/Nullable"
       externalDefault:

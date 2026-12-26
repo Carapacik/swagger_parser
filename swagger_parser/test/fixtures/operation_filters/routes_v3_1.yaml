@@ -15,7 +15,7 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Station"
       tags:
-      - Trips
+        - Trips
   "/stations":
     get:
       operationId: listStations
@@ -27,8 +27,8 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Station"
       tags:
-      - Stations
-      - Public
+        - Stations
+        - Public
     post:
       operationId: createStation
       responses:
@@ -39,13 +39,13 @@ paths:
               schema:
                 type: object
                 required:
-                - secret
+                  - secret
                 properties:
                   secret:
                     type: string
       tags:
-      - Internal
-      - Public
+        - Internal
+        - Public
   "/stations/{id}":
     get:
       operationId: getStation
@@ -57,14 +57,14 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Station"
       tags:
-      - Stations
-      - Public
+        - Stations
+        - Public
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
   "/stations/{id}/history":
     get:
       operationId: getHistory
@@ -76,13 +76,13 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Station"
       tags:
-      - Public
+        - Public
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
   "/stations/{id}/history/{entry}":
     get:
       operationId: getEntry
@@ -90,18 +90,18 @@ paths:
         '200':
           description: Result
       tags:
-      - Public
+        - Public
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      - name: entry
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: entry
+          in: path
+          required: true
+          schema:
+            type: string
   "/stations/private":
     get:
       operationId: getPrivate
@@ -113,8 +113,8 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Secret"
       tags:
-      - Internal
-      - Public
+        - Internal
+        - Public
   "/stations2":
     get:
       operationId: getOther
@@ -122,7 +122,7 @@ paths:
         '200':
           description: Result
       tags:
-      - Public
+        - Public
   "/Stations":
     get:
       operationId: getUpper
@@ -130,7 +130,7 @@ paths:
         '200':
           description: Result
       tags:
-      - public
+        - public
   "/health":
     get:
       operationId: getHealth
@@ -143,7 +143,7 @@ paths:
       responses:
         '200':
           description: Result
-      tags: []
+      tags: [ ]
   "/reports/v1.0+stats":
     get:
       operationId: getLiteral
@@ -151,7 +151,7 @@ paths:
         '200':
           description: Result
       tags:
-      - Reports
+        - Reports
   "/reports/v1X0stats":
     get:
       operationId: getSimilar
@@ -159,7 +159,7 @@ paths:
         '200':
           description: Result
       tags:
-      - Reports
+        - Reports
   "/":
     get:
       operationId: getRoot
@@ -167,15 +167,15 @@ paths:
         '200':
           description: Result
 servers:
-- url: https://example.com
+  - url: https://example.com
 components:
   schemas:
     Station:
       type: object
       additionalProperties: false
       required:
-      - name
-      - status
+        - name
+        - status
       properties:
         name:
           type: string
@@ -184,8 +184,8 @@ components:
     Status:
       type: string
       enum:
-      - active
-      - paused
+        - active
+        - paused
     Secret:
       type: object
       properties:
@@ -202,5 +202,5 @@ components:
     UnusedEnum:
       type: string
       enum:
-      - first
-      - second
+        - first
+        - second

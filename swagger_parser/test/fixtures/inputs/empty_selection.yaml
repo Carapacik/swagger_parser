@@ -12,12 +12,12 @@ generation:
   page_width: 90
   operation_filters:
     include_paths:
-    - "/stations/**"
+      - "/stations/**"
     exclude_tags:
-    - Internal
+      - Internal
 inputs:
   one:
     schema_path: stations_v3_0.json
     generation:
       operation_filters:
-        include_paths: []
+        include_paths: [ ]

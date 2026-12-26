@@ -1,7 +1,10 @@
 {
   "openapi": "3.2.1",
   "$self": "../../canonical/routes.json",
-  "info": {"title": "Archive", "version": "1"},
+  "info": {
+    "title": "Archive",
+    "version": "1"
+  },
   "components": {
     "pathItems": {
       "Archive": {
@@ -10,7 +13,11 @@
           "responses": {
             "200": {
               "content": {
-                "application/json": {"schema": {"$ref": "../api/models/reading.json#reading"}}
+                "application/json": {
+                  "schema": {
+                    "$ref": "../api/models/reading.json#reading"
+                  }
+                }
               }
             }
           }

@@ -13,7 +13,7 @@ paths:
           schema:
             "$ref": "#/definitions/Station"
       tags:
-      - Trips
+        - Trips
   "/stations":
     get:
       operationId: listStations
@@ -23,8 +23,8 @@ paths:
           schema:
             "$ref": "#/definitions/Station"
       tags:
-      - Stations
-      - Public
+        - Stations
+        - Public
     post:
       operationId: createStation
       responses:
@@ -33,13 +33,13 @@ paths:
           schema:
             type: object
             required:
-            - secret
+              - secret
             properties:
               secret:
                 type: string
       tags:
-      - Internal
-      - Public
+        - Internal
+        - Public
   "/stations/{id}":
     get:
       operationId: getStation
@@ -49,13 +49,13 @@ paths:
           schema:
             "$ref": "#/definitions/Station"
       tags:
-      - Stations
-      - Public
+        - Stations
+        - Public
       parameters:
-      - name: id
-        in: path
-        required: true
-        type: string
+        - name: id
+          in: path
+          required: true
+          type: string
   "/stations/{id}/history":
     get:
       operationId: getHistory
@@ -65,12 +65,12 @@ paths:
           schema:
             "$ref": "#/definitions/Station"
       tags:
-      - Public
+        - Public
       parameters:
-      - name: id
-        in: path
-        required: true
-        type: string
+        - name: id
+          in: path
+          required: true
+          type: string
   "/stations/{id}/history/{entry}":
     get:
       operationId: getEntry
@@ -78,16 +78,16 @@ paths:
         '200':
           description: Result
       tags:
-      - Public
+        - Public
       parameters:
-      - name: id
-        in: path
-        required: true
-        type: string
-      - name: entry
-        in: path
-        required: true
-        type: string
+        - name: id
+          in: path
+          required: true
+          type: string
+        - name: entry
+          in: path
+          required: true
+          type: string
   "/stations/private":
     get:
       operationId: getPrivate
@@ -97,8 +97,8 @@ paths:
           schema:
             "$ref": "#/definitions/Secret"
       tags:
-      - Internal
-      - Public
+        - Internal
+        - Public
   "/stations2":
     get:
       operationId: getOther
@@ -106,7 +106,7 @@ paths:
         '200':
           description: Result
       tags:
-      - Public
+        - Public
   "/Stations":
     get:
       operationId: getUpper
@@ -114,7 +114,7 @@ paths:
         '200':
           description: Result
       tags:
-      - public
+        - public
   "/health":
     get:
       operationId: getHealth
@@ -127,7 +127,7 @@ paths:
       responses:
         '200':
           description: Result
-      tags: []
+      tags: [ ]
   "/reports/v1.0+stats":
     get:
       operationId: getLiteral
@@ -135,7 +135,7 @@ paths:
         '200':
           description: Result
       tags:
-      - Reports
+        - Reports
   "/reports/v1X0stats":
     get:
       operationId: getSimilar
@@ -143,7 +143,7 @@ paths:
         '200':
           description: Result
       tags:
-      - Reports
+        - Reports
   "/":
     get:
       operationId: getRoot
@@ -152,16 +152,16 @@ paths:
           description: Result
 host: example.com
 schemes:
-- https
+  - https
 produces:
-- application/json
+  - application/json
 definitions:
   Station:
     type: object
     additionalProperties: false
     required:
-    - name
-    - status
+      - name
+      - status
     properties:
       name:
         type: string
@@ -170,8 +170,8 @@ definitions:
   Status:
     type: string
     enum:
-    - active
-    - paused
+      - active
+      - paused
   Secret:
     type: object
     properties:
@@ -188,5 +188,5 @@ definitions:
   UnusedEnum:
     type: string
     enum:
-    - first
-    - second
+      - first
+      - second

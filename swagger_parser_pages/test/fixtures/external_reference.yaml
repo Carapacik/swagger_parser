@@ -2,7 +2,7 @@ openapi: 3.2.1
 info:
   title: External reference
   version: 1.0.0
-paths: {}
+paths: { }
 components:
   schemas:
     Station:

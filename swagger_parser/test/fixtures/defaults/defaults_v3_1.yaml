@@ -120,7 +120,7 @@ components:
           type: array
           items:
             type: integer
-          default: []
+          default: [ ]
         weights:
           type: object
           additionalProperties:
@@ -273,7 +273,7 @@ components:
           "type": "array"
           "items":
             "type": "string"
-          "default": []
+          "default": [ ]
         "rows":
           "type": "array"
           "items":
@@ -281,7 +281,7 @@ components:
             "items":
               "type": "integer"
           "default":
-            - []
+            - [ ]
             - - 1
         "groups":
           "type": "object"
@@ -296,7 +296,7 @@ components:
           "type": "object"
           "additionalProperties":
             "type": "integer"
-          "default": {}
+          "default": { }
         "status":
           "$ref": "#/components/schemas/Status"
         "rank":

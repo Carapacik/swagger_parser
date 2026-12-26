@@ -2,7 +2,7 @@ openapi: "3.0.4"
 info:
   title: "Collections and composition"
   version: "1"
-paths: {}
+paths: { }
 components:
   schemas:
     ServiceStatusChain:
@@ -48,7 +48,7 @@ components:
               type: "string"
         untyped:
           type: "object"
-          additionalProperties: {}
+          additionalProperties: { }
         free_values:
           type: "object"
           additionalProperties:

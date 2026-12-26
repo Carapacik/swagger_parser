@@ -77,7 +77,7 @@ paths:
         '200':
           description: Unspecified JSON.
           content:
-            application/json: {}
+            application/json: { }
 servers:
   - url: "https://example.test"
 components:
@@ -127,7 +127,7 @@ components:
               type: array
               items:
                 type: string
-              default: []
+              default: [ ]
             address:
               type: object
               additionalProperties: false

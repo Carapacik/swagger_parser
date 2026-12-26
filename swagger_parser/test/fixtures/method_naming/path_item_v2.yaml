@@ -1,8 +1,7 @@
 "get":
   "operationId": "externalLookup"
   "parameters":
-    -
-      "name": "id"
+    - "name": "id"
       "in": "path"
       "required": true
       "type": "string"

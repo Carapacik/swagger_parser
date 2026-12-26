@@ -10,7 +10,7 @@
         "200":
           "description": "Result"
           "content":
-            "application/json": {}
+            "application/json": { }
   "/emptySchema":
     "get":
       "operationId": "emptySchema"
@@ -19,7 +19,7 @@
           "description": "Result"
           "content":
             "application/json":
-              "schema": {}
+              "schema": { }
   "/jsonSuffix":
     "get":
       "operationId": "jsonSuffix"
@@ -27,7 +27,7 @@
         "200":
           "description": "Result"
           "content":
-            "application/problem+json": {}
+            "application/problem+json": { }
   "/text":
     "get":
       "operationId": "text"
@@ -35,7 +35,7 @@
         "200":
           "description": "Result"
           "content":
-            "text/plain": {}
+            "text/plain": { }
   "/bytes":
     "get":
       "operationId": "bytes"
@@ -43,7 +43,7 @@
         "200":
           "description": "Result"
           "content":
-            "application/octet-stream": {}
+            "application/octet-stream": { }
   "/absent":
     "get":
       "operationId": "absent"
@@ -79,7 +79,7 @@
         "200":
           "description": "Stream"
           "content":
-            "text/event-stream": {}
+            "text/event-stream": { }
   "/records":
     "get":
       "operationId": "records"

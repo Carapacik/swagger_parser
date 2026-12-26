@@ -2,7 +2,7 @@
 "info":
   "title": "Integer enum bounds"
   "version": "1"
-"paths": {}
+"paths": { }
 "components":
   "schemas":
     "Invalid":

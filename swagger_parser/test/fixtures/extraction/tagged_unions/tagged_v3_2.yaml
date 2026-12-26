@@ -6,8 +6,8 @@ components:
   schemas:
     Event:
       anyOf:
-      - "$ref": "#/components/schemas/Start"
-      - "$ref": "#/components/schemas/Other"
+        - "$ref": "#/components/schemas/Start"
+        - "$ref": "#/components/schemas/Other"
       discriminator:
         propertyName: kind
         mapping:

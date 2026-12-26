@@ -2,7 +2,7 @@ swagger: '2.0'
 info:
   title: Station readings
   version: '1'
-paths: {}
+paths: { }
 definitions:
   Sample:
     type: object

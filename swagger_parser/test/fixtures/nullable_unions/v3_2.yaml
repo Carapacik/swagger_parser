@@ -152,7 +152,7 @@ components:
             - const: null
         overlapEnum:
           oneOf:
-            - {}
+            - { }
             - enum:
                 - null
             - $ref: '#/components/schemas/OnlyNull'
@@ -168,7 +168,7 @@ components:
                 - type: string
     OnlyNull:
       type: 'null'
-    JsonNode: {}
+    JsonNode: { }
     Thing:
       type: object
       required:

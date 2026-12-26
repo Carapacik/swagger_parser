@@ -1,10 +1,10 @@
 import 'package:swagger_parser_core/src/model/json_value.dart';
 
 part 'swagger_v2_metadata.dart';
-part 'swagger_v2_schema.dart';
 part 'swagger_v2_parameters.dart';
-part 'swagger_v2_responses.dart';
 part 'swagger_v2_paths.dart';
+part 'swagger_v2_responses.dart';
+part 'swagger_v2_schema.dart';
 part 'swagger_v2_security.dart';
 
 /// A document object that can export its fields as JSON.

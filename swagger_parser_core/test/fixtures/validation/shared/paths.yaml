@@ -45,7 +45,7 @@ RecursiveAlias:
   $ref: '#/Recursive'
   post:
     operationId: writeTree
-Hidden: {}
+Hidden: { }
 StationGroup:
   parameters:
     - $ref: 'parameters.json#/id'

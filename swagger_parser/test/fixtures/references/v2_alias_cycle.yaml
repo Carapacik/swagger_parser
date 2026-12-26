@@ -2,7 +2,7 @@
 "info":
   "title": "Reference contracts"
   "version": "1"
-"paths": {}
+"paths": { }
 "definitions":
   "A":
     "$ref": "#/definitions/B"

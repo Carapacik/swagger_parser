@@ -1,7 +1,6 @@
 import 'package:code_builder/code_builder.dart';
 import 'package:dart_style/dart_style.dart';
 import 'package:pub_semver/pub_semver.dart';
-
 import 'package:swagger_parser/src/config/generation_config.dart';
 import 'package:swagger_parser/src/dart/dart_code_builder.dart';
 import 'package:swagger_parser/src/output/generated_file.dart';

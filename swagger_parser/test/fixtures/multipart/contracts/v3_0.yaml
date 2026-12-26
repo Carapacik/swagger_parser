@@ -582,10 +582,8 @@
       "$ref": "v3_0_external.yaml#/components/schemas/Empty"
     "ComposedUpload":
       "allOf":
-        -
-          "$ref": "#/components/schemas/Upload"
-        -
-          "type": "object"
+        - "$ref": "#/components/schemas/Upload"
+        - "type": "object"
           "required":
             - "caption"
           "properties":

@@ -5,25 +5,19 @@
 "paths":
   "/stations/{id}":
     "parameters":
-      -
-        "$ref": "#/components/parameters/IdAlias"
-      -
-        "$ref": "#/components/parameters/PathLimit"
+      - "$ref": "#/components/parameters/IdAlias"
+      - "$ref": "#/components/parameters/PathLimit"
     "get":
       "operationId": "lookup"
       "parameters":
-        -
-          "$ref": "#/components/parameters/LimitAlias"
+        - "$ref": "#/components/parameters/LimitAlias"
           "description": "Local limit."
           "summary": "Ignored parameter summary."
           "required": true
-        -
-          "$ref": "#/components/parameters/TagAlias"
-        -
-          "$ref": "v3_1_targets.yaml#/components/parameters/HeaderLimit"
+        - "$ref": "#/components/parameters/TagAlias"
+        - "$ref": "v3_1_targets.yaml#/components/parameters/HeaderLimit"
           "description": ""
-        -
-          "name": "query"
+        - "name": "query"
           "in": "query"
           "required": false
           "schema":
@@ -41,15 +35,13 @@
     "get":
       "operationId": "inlineLookup"
       "parameters":
-        -
-          "name": "id"
+        - "name": "id"
           "in": "path"
           "required": true
           "schema":
             "type": "string"
           "description": "Station key."
-        -
-          "name": "limit"
+        - "name": "limit"
           "in": "query"
           "required": false
           "schema":
@@ -57,8 +49,7 @@
             "format": "int32"
             "default": 7
           "description": "Local limit."
-        -
-          "name": "tag"
+        - "name": "tag"
           "in": "query"
           "required": false
           "schema":
@@ -71,11 +62,9 @@
           "description": "Repeated station tags."
           "style": "form"
           "explode": true
-        -
-          "$ref": "v3_1_targets.yaml#/components/parameters/HeaderLimit"
+        - "$ref": "v3_1_targets.yaml#/components/parameters/HeaderLimit"
           "description": ""
-        -
-          "name": "query"
+        - "name": "query"
           "in": "query"
           "required": false
           "schema":
@@ -207,10 +196,10 @@
       "maximum": 9
     "CountAlias":
       "$ref": "#/components/schemas/Count"
-    "FreeValue": {}
+    "FreeValue": { }
     "String":
       "type": "string"
-    "Object": {}
+    "Object": { }
     "List":
       "type": "array"
       "items":
@@ -242,10 +231,8 @@
       "$ref": "v3_1_targets.yaml#/components/schemas/Credentials"
     "LowerStation":
       "allOf":
-        -
-          "$ref": "#/components/schemas/station"
-        -
-          "type": "object"
+        - "$ref": "#/components/schemas/station"
+        - "type": "object"
           "required":
             - "height"
           "properties":

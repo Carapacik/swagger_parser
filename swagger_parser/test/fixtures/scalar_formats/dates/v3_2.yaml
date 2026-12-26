@@ -2,7 +2,7 @@ openapi: "3.2.1"
 info:
   title: "V1 regressions"
   version: "1"
-paths: {}
+paths: { }
 components:
   schemas:
     CalendarDate:

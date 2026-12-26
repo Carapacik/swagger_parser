@@ -3,13 +3,13 @@ get:
   operationId: getStation
   summary: Get a station.
   tags:
-  - Stations
+    - Stations
   parameters:
-  - name: id
-    in: path
-    required: true
-    schema:
-      type: string
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
   responses:
     '200':
       description: Station

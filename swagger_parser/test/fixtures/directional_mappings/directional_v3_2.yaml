@@ -42,8 +42,8 @@ components:
       type: object
       additionalProperties: false
       required:
-      - id
-      - name
+        - id
+        - name
       properties:
         id:
           type: string
@@ -57,8 +57,8 @@ components:
       type: object
       additionalProperties: false
       required:
-      - id
-      - name
+        - id
+        - name
       properties:
         id:
           type: string
@@ -72,8 +72,8 @@ components:
       type: object
       additionalProperties: false
       required:
-      - id
-      - name
+        - id
+        - name
       properties:
         id:
           type: string
@@ -85,11 +85,11 @@ components:
           writeOnly: true
     Preferences:
       type:
-      - object
-      - 'null'
+        - object
+        - 'null'
       additionalProperties: false
       required:
-      - name
+        - name
       properties:
         name:
           type: string
@@ -103,7 +103,7 @@ components:
       type: object
       additionalProperties: false
       required:
-      - name
+        - name
       properties:
         name:
           type: string
@@ -112,7 +112,7 @@ components:
       type: object
       additionalProperties: false
       required:
-      - name
+        - name
       properties:
         name:
           type: string
@@ -123,12 +123,12 @@ components:
       type: object
       additionalProperties: false
       required:
-      - station
-      - stations
-      - byName
-      - label
-      - same
-      - partial
+        - station
+        - stations
+        - byName
+        - label
+        - same
+        - partial
       properties:
         station:
           "$ref": "#/components/schemas/Station"
@@ -155,7 +155,7 @@ components:
     LabelBox:
       type: object
       required:
-      - label
+        - label
       properties:
         label:
           "$ref": "#/components/schemas/Label"
@@ -165,7 +165,7 @@ components:
       type: object
       additionalProperties: false
       required:
-      - alias
+        - alias
       properties:
         alias:
           "$ref": "#/components/schemas/Alias"
@@ -173,23 +173,23 @@ components:
       type: object
       additionalProperties: false
       required:
-      - station
+        - station
       properties:
         station:
           "$ref": "#/components/schemas/InboundOnly"
     Composed:
       allOf:
-      - "$ref": "#/components/schemas/LabelBox"
-      - type: object
-        properties:
-          note:
-            type: string
+        - "$ref": "#/components/schemas/LabelBox"
+        - type: object
+          properties:
+            note:
+              type: string
     Node:
       type: object
       additionalProperties: false
       required:
-      - station
-      - children
+        - station
+        - children
       properties:
         station:
           "$ref": "#/components/schemas/Station"
@@ -199,13 +199,13 @@ components:
             "$ref": "#/components/schemas/Node"
     TicketId:
       allOf:
-      - type: string
-      - format: directional-id
+        - type: string
+        - format: directional-id
     CodeBox:
       type: object
       additionalProperties: false
       required:
-      - id
+        - id
       properties:
         id:
           "$ref": "#/components/schemas/TicketId"
@@ -213,11 +213,11 @@ components:
       type: object
       additionalProperties: false
       required:
-      - label
+        - label
       properties:
         label:
           "$dynamicRef": "#label"
     Choice:
       oneOf:
-      - "$ref": "#/components/schemas/Station"
-      - type: string
+        - "$ref": "#/components/schemas/Station"
+        - type: string

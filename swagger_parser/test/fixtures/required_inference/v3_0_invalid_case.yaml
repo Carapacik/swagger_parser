@@ -2,7 +2,7 @@
 "info":
   "title": "Required inference"
   "version": "1"
-"paths": {}
+"paths": { }
 "components":
   "schemas":
     "Invalid":

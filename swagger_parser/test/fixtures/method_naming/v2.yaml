@@ -7,8 +7,7 @@
     "get":
       "operationId": "lookupStation"
       "parameters":
-        -
-          "name": "id"
+        - "name": "id"
           "in": "path"
           "required": true
           "type": "string"
@@ -23,18 +22,15 @@
     "get":
       "operationId": "lookupNested"
       "parameters":
-        -
-          "name": "b"
+        - "name": "b"
           "in": "path"
           "required": true
           "type": "string"
-        -
-          "name": "d"
+        - "name": "d"
           "in": "path"
           "required": true
           "type": "string"
-        -
-          "name": "e"
+        - "name": "e"
           "in": "path"
           "required": true
           "type": "string"
@@ -45,7 +41,7 @@
             "type": "string"
   "/health":
     "get":
-      "parameters": []
+      "parameters": [ ]
       "responses":
         "200":
           "description": "Result"
@@ -54,7 +50,7 @@
   "/station-list":
     "get":
       "operationId": "lookup-list"
-      "parameters": []
+      "parameters": [ ]
       "responses":
         "200":
           "description": "Result"
@@ -63,7 +59,7 @@
   "/station_list":
     "get":
       "operationId": "lookup_list"
-      "parameters": []
+      "parameters": [ ]
       "responses":
         "200":
           "description": "Result"
@@ -73,8 +69,7 @@
     "post":
       "operationId": "createInline"
       "parameters":
-        -
-          "name": "body"
+        - "name": "body"
           "in": "body"
           "required": true
           "schema":
@@ -99,7 +94,7 @@
   "/unicode":
     "get":
       "operationId": "НайтиСтанцию"
-      "parameters": []
+      "parameters": [ ]
       "responses":
         "200":
           "description": "Result"

@@ -2,7 +2,7 @@ swagger: "2.0"
 info:
   title: "Nullable fields"
   version: "1"
-paths: {}
+paths: { }
 definitions:
   Invalid:
     type: "string"

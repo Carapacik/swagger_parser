@@ -28,8 +28,7 @@ paths:
           schema:
             $ref: "#/definitions/Envelope"
       parameters:
-        -
-          in: "body"
+        - in: "body"
           name: "body"
           required: true
           schema:
@@ -78,10 +77,8 @@ definitions:
     discriminator: "kind"
   Rail:
     allOf:
-      -
-        $ref: "#/definitions/Stop"
-      -
-        type: "object"
+      - $ref: "#/definitions/Stop"
+      - type: "object"
         required:
           - "kind"
           - "platform"
@@ -94,10 +91,8 @@ definitions:
             type: "integer"
   Bus:
     allOf:
-      -
-        $ref: "#/definitions/Stop"
-      -
-        type: "object"
+      - $ref: "#/definitions/Stop"
+      - type: "object"
         required:
           - "kind"
           - "platform"
@@ -110,10 +105,8 @@ definitions:
             type: "integer"
   Alias:
     allOf:
-      -
-        $ref: "#/definitions/Stop"
-      -
-        type: "object"
+      - $ref: "#/definitions/Stop"
+      - type: "object"
         required:
           - "kind"
           - "platform"
@@ -128,10 +121,8 @@ definitions:
   Middle:
     discriminator: "kind"
     allOf:
-      -
-        $ref: "#/definitions/Stop"
-      -
-        type: "object"
+      - $ref: "#/definitions/Stop"
+      - type: "object"
         required:
           - "label"
         properties:
@@ -139,10 +130,8 @@ definitions:
             type: "string"
   Leaf:
     allOf:
-      -
-        $ref: "#/definitions/Middle"
-      -
-        type: "object"
+      - $ref: "#/definitions/Middle"
+      - type: "object"
         required:
           - "level"
         properties:
@@ -158,10 +147,8 @@ definitions:
         type: "string"
   Entry:
     allOf:
-      -
-        $ref: "#/definitions/Entity"
-      -
-        type: "object"
+      - $ref: "#/definitions/Entity"
+      - type: "object"
         required:
           - "id"
           - "name"

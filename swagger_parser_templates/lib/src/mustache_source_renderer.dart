@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:dart_style/dart_style.dart' show FormatterException;
 import 'package:mustache_template/mustache.dart';
 import 'package:swagger_parser/swagger_parser.dart';
-
 import 'package:swagger_parser_templates/src/template_file.dart';
 
 part 'template_context.dart';

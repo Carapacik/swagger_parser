@@ -6,22 +6,22 @@ import 'package:swagger_parser/src/config/generation_config.dart';
 import 'package:swagger_parser/src/dart/dart_generation_model.dart';
 import 'package:swagger_parser/src/dart/dart_reserved_names.dart';
 
+part 'dart_custom_type_builder.dart';
+part 'dart_documentation_builder.dart';
 part 'dart_http_client_builder.dart';
-part 'dart_response_decoder_builder.dart';
-part 'dart_metadata_builder.dart';
 part 'dart_http_media_builder.dart';
 part 'dart_json_builder.dart';
-part 'dart_custom_type_builder.dart';
 part 'dart_matcher_builder.dart';
-part 'dart_validator_builder.dart';
+part 'dart_metadata_builder.dart';
 part 'dart_package_http_builder.dart';
-part 'dart_serializer_builder.dart';
 part 'dart_primary_builder.dart';
-part 'dart_documentation_builder.dart';
-part 'dart_unknown_builder.dart';
+part 'dart_response_decoder_builder.dart';
+part 'dart_serializer_builder.dart';
 part 'dart_status_result_builder.dart';
 part 'dart_structural_union_builder.dart';
 part 'dart_tuple_builder.dart';
+part 'dart_unknown_builder.dart';
+part 'dart_validator_builder.dart';
 
 /// Builds a Dart syntax tree from a library model.
 abstract interface class DartCodeBuilder() {

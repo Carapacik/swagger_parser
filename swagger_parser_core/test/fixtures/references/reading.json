@@ -4,7 +4,11 @@
   "$anchor": "reading",
   "type": "object",
   "properties": {
-    "previous": {"$ref": "#reading"},
-    "station": {"$ref": "https://stations.example/deploy/api/schemas/station"}
+    "previous": {
+      "$ref": "#reading"
+    },
+    "station": {
+      "$ref": "https://stations.example/deploy/api/schemas/station"
+    }
   }
 }

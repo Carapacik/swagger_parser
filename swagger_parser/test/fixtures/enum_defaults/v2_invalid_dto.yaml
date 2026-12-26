@@ -2,7 +2,7 @@
 "info":
   "title": "Enum defaults"
   "version": "1"
-"paths": {}
+"paths": { }
 "definitions":
   "Invalid":
     "type": "object"

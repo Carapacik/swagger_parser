@@ -2,30 +2,26 @@ openapi: "3.1.2"
 info:
   title: "Union titles"
   version: "1"
-paths: {}
+paths: { }
 components:
   schemas:
     Identifier:
       title: "Do not rename the union"
       oneOf:
-        -
-          title: "External code"
+        - title: "External code"
           type: "string"
-        -
-          title: "Internal id"
+        - title: "Internal id"
           type: "integer"
     Stop:
       oneOf:
-        -
-          type: "object"
+        - type: "object"
           required:
             - "platform"
           properties:
             platform:
               type: "integer"
           title: "Rail"
-        -
-          type: "object"
+        - type: "object"
           required:
             - "route"
           properties:
@@ -34,16 +30,14 @@ components:
           title: "Bus"
     Contact:
       anyOf:
-        -
-          type: "object"
+        - type: "object"
           required:
             - "id"
           properties:
             id:
               type: "string"
           title: "By id"
-        -
-          type: "object"
+        - type: "object"
           required:
             - "email"
           properties:
@@ -68,22 +62,17 @@ components:
       title: "Bus station"
     NamedStop:
       oneOf:
-        -
-          $ref: "#/components/schemas/RailStop"
+        - $ref: "#/components/schemas/RailStop"
           title: "Ignored local title"
-        -
-          $ref: "#/components/schemas/BusStop"
+        - $ref: "#/components/schemas/BusStop"
     NamedContact:
       anyOf:
-        -
-          $ref: "#/components/schemas/RailStop"
+        - $ref: "#/components/schemas/RailStop"
           title: "Ignored local title"
-        -
-          $ref: "#/components/schemas/BusStop"
+        - $ref: "#/components/schemas/BusStop"
     State:
       oneOf:
-        -
-          type: "object"
+        - type: "object"
           required:
             - "uptime"
             - "kind"
@@ -94,8 +83,7 @@ components:
               type: "string"
               const: "online"
           title: "Online"
-        -
-          type: "object"
+        - type: "object"
           required:
             - "delay"
             - "kind"
@@ -113,8 +101,7 @@ components:
           offline: "#/components/schemas/State/oneOf/1"
     TaggedAny:
       anyOf:
-        -
-          type: "object"
+        - type: "object"
           required:
             - "count"
             - "kind"
@@ -125,8 +112,7 @@ components:
               type: "string"
               const: "ready"
           title: "Ready"
-        -
-          type: "object"
+        - type: "object"
           required:
             - "count"
             - "kind"
@@ -144,72 +130,56 @@ components:
           busy: "#/components/schemas/TaggedAny/anyOf/1"
     Status:
       oneOf:
-        -
-          type: "string"
+        - type: "string"
           const: "on"
           title: "Enabled"
-        -
-          type: "string"
+        - type: "string"
           const: "off"
           title: "Disabled"
     StatusViews:
       anyOf:
-        -
-          type: "string"
+        - type: "string"
           const: "on"
           title: "Enabled"
-        -
-          type: "string"
+        - type: "string"
           const: "off"
           title: "Disabled"
     Repeated:
       anyOf:
-        -
-          title: "Same name"
+        - title: "Same name"
           type: "string"
-        -
-          title: "Same-name"
+        - title: "Same-name"
           type: "integer"
-        -
-          title: "  "
+        - title: "  "
           type: "boolean"
-        -
-          title: "!!!"
+        - title: "!!!"
           type: "array"
           items:
             type: "string"
     Choices:
       oneOf:
-        -
-          title: "Same name"
+        - title: "Same name"
           type: "string"
-        -
-          title: "Same-name"
+        - title: "Same-name"
           type: "integer"
     GlobalChoiceBranch:
       type: "object"
     GlobalChoice:
       oneOf:
-        -
-          title: "Branch"
+        - title: "Branch"
           type: "string"
-        -
-          title: "Other"
+        - title: "Other"
           type: "integer"
     Words:
       anyOf:
-        -
-          title: "class"
+        - title: "class"
           type: "string"
-        -
-          title: "123 id"
+        - title: "123 id"
           type: "integer"
     Fallback:
       oneOf:
-        -
-          type: "string"
-        -
-          type: "integer"
+        - type: "string"
+        - type: "integer"
     Merged:
       type: "object"
       required:
@@ -218,8 +188,7 @@ components:
         trace:
           type: "string"
       oneOf:
-        -
-          type: "object"
+        - type: "object"
           required:
             - "uptime"
             - "kind"
@@ -230,8 +199,7 @@ components:
               type: "string"
               const: "online"
           title: "Online"
-        -
-          type: "object"
+        - type: "object"
           required:
             - "delay"
             - "kind"
@@ -256,25 +224,19 @@ components:
           type: "string"
     Composed:
       oneOf:
-        -
-          title: "Rail"
+        - title: "Rail"
           allOf:
-            -
-              $ref: "#/components/schemas/Base"
-            -
-              type: "object"
+            - $ref: "#/components/schemas/Base"
+            - type: "object"
               required:
                 - "platform"
               properties:
                 platform:
                   type: "integer"
-        -
-          title: "Bus"
+        - title: "Bus"
           allOf:
-            -
-              $ref: "#/components/schemas/Base"
-            -
-              type: "object"
+            - $ref: "#/components/schemas/Base"
+            - type: "object"
               required:
                 - "route"
               properties:
@@ -282,8 +244,7 @@ components:
                   type: "string"
     Directional:
       oneOf:
-        -
-          type: "object"
+        - type: "object"
           required:
             - "id"
             - "kind"
@@ -295,8 +256,7 @@ components:
               type: "string"
               const: "created"
           title: "Created"
-        -
-          type: "object"
+        - type: "object"
           required:
             - "count"
             - "kind"

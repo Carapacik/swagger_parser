@@ -2,7 +2,7 @@
 "info":
   "title": "Malformed schema"
   "version": "1"
-"paths": {}
+"paths": { }
 "definitions":
   "Invalid":
     "type": "object"

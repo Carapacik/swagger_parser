@@ -194,7 +194,7 @@
           "type": "array"
           "items":
             "type": "string"
-          "default": []
+          "default": [ ]
         "filled":
           "type": "array"
           "items":

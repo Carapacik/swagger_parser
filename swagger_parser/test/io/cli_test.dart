@@ -487,7 +487,12 @@ void main() {
 
       final ProcessResult limited = await validate(input, '  max_depth: 5');
       expect(limited.exitCode, 1);
-      expect(limited.stderr.toString(), contains('parse_library.json:14:26'));
+      expect(
+        limited.stderr.toString(),
+        contains(
+          'parse_library.json:15:21#/components/schemas/Station/properties/id/type',
+        ),
+      );
       expect(
         limited.stderr.toString(),
         contains('Maximum nesting depth exceeded.'),

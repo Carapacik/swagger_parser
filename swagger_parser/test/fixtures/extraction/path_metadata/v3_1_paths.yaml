@@ -35,7 +35,7 @@
         - "url": "https://operation.test"
     "post":
       "operationId": "saveRemote"
-      "security": []
+      "security": [ ]
       "responses":
         "204":
           "description": "Done"

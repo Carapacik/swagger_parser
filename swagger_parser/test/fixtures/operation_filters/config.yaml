@@ -3,10 +3,10 @@ input: routes_v3_2.yaml
 generation:
   operation_filters:
     include_paths:
-    - "/stations/**"
+      - "/stations/**"
     exclude_paths:
-    - "/stations/private"
+      - "/stations/private"
     include_tags:
-    - Public
+      - Public
     exclude_tags:
-    - Internal
+      - Internal

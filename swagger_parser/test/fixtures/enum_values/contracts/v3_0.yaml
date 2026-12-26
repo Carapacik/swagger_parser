@@ -75,20 +75,17 @@
     "get":
       "operationId": "parameters"
       "parameters":
-        -
-          "name": "code"
+        - "name": "code"
           "in": "path"
           "required": true
           "schema":
             "$ref": "#/components/schemas/Code"
-        -
-          "name": "mode"
+        - "name": "mode"
           "in": "query"
           "required": true
           "schema":
             "$ref": "#/components/schemas/Mode"
-        -
-          "name": "X-Flag"
+        - "name": "X-Flag"
           "in": "header"
           "required": true
           "schema":
@@ -238,19 +235,15 @@
         - 2
     "NarrowCode":
       "allOf":
-        -
-          "$ref": "#/components/schemas/Code"
-        -
-          "type": "integer"
+        - "$ref": "#/components/schemas/Code"
+        - "type": "integer"
           "enum":
             - 1
             - 2
     "NarrowText":
       "allOf":
-        -
-          "$ref": "#/components/schemas/InferredText"
-        -
-          "type": "string"
+        - "$ref": "#/components/schemas/InferredText"
+        - "type": "string"
           "enum":
             - "a\n\"\\$"
     "Envelope":
@@ -328,12 +321,10 @@
           "$ref": "#/components/schemas/IntegralCode"
     "ImpossibleCode":
       "allOf":
-        -
-          "type": "integer"
+        - "type": "integer"
           "enum":
             - 1
-        -
-          "type": "integer"
+        - "type": "integer"
           "enum":
             - 2
     "IntegralCode":

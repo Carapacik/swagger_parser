@@ -13,11 +13,11 @@ paths:
           schema:
             "$ref": "#/definitions/Station"
       parameters:
-      - name: body
-        in: body
-        required: true
-        schema:
-          "$ref": "#/definitions/Station"
+        - name: body
+          in: body
+          required: true
+          schema:
+            "$ref": "#/definitions/Station"
   "/envelope":
     post:
       operationId: echoEnvelope
@@ -27,22 +27,22 @@ paths:
           schema:
             "$ref": "#/definitions/Envelope"
       parameters:
-      - name: body
-        in: body
-        required: true
-        schema:
-          "$ref": "#/definitions/Envelope"
+        - name: body
+          in: body
+          required: true
+          schema:
+            "$ref": "#/definitions/Envelope"
 consumes:
-- application/json
+  - application/json
 produces:
-- application/json
+  - application/json
 definitions:
   Station:
     type: object
     additionalProperties: false
     required:
-    - id
-    - name
+      - id
+      - name
     properties:
       id:
         type: string
@@ -53,8 +53,8 @@ definitions:
     type: object
     additionalProperties: false
     required:
-    - id
-    - name
+      - id
+      - name
     properties:
       id:
         type: string
@@ -65,8 +65,8 @@ definitions:
     type: object
     additionalProperties: false
     required:
-    - id
-    - name
+      - id
+      - name
     properties:
       id:
         type: string
@@ -77,7 +77,7 @@ definitions:
     type: object
     additionalProperties: false
     required:
-    - name
+      - name
     properties:
       name:
         type: string
@@ -92,7 +92,7 @@ definitions:
     type: object
     additionalProperties: false
     required:
-    - name
+      - name
     properties:
       name:
         type: string
@@ -100,7 +100,7 @@ definitions:
     type: object
     additionalProperties: false
     required:
-    - name
+      - name
     properties:
       name:
         type: string
@@ -111,12 +111,12 @@ definitions:
     type: object
     additionalProperties: false
     required:
-    - station
-    - stations
-    - byName
-    - label
-    - same
-    - partial
+      - station
+      - stations
+      - byName
+      - label
+      - same
+      - partial
     properties:
       station:
         "$ref": "#/definitions/Station"
@@ -143,7 +143,7 @@ definitions:
   LabelBox:
     type: object
     required:
-    - label
+      - label
     properties:
       label:
         "$ref": "#/definitions/Label"
@@ -153,7 +153,7 @@ definitions:
     type: object
     additionalProperties: false
     required:
-    - alias
+      - alias
     properties:
       alias:
         "$ref": "#/definitions/Alias"
@@ -161,23 +161,23 @@ definitions:
     type: object
     additionalProperties: false
     required:
-    - station
+      - station
     properties:
       station:
         "$ref": "#/definitions/InboundOnly"
   Composed:
     allOf:
-    - "$ref": "#/definitions/LabelBox"
-    - type: object
-      properties:
-        note:
-          type: string
+      - "$ref": "#/definitions/LabelBox"
+      - type: object
+        properties:
+          note:
+            type: string
   Node:
     type: object
     additionalProperties: false
     required:
-    - station
-    - children
+      - station
+      - children
     properties:
       station:
         "$ref": "#/definitions/Station"
@@ -187,13 +187,13 @@ definitions:
           "$ref": "#/definitions/Node"
   TicketId:
     allOf:
-    - type: string
-    - format: directional-id
+      - type: string
+      - format: directional-id
   CodeBox:
     type: object
     additionalProperties: false
     required:
-    - id
+      - id
     properties:
       id:
         "$ref": "#/definitions/TicketId"

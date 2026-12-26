@@ -13,9 +13,9 @@ swagger_parser:
     page_width: 90
     operation_filters:
       include_paths:
-      - "/stations/**"
+        - "/stations/**"
       exclude_tags:
-      - Internal
+        - Internal
   inputs:
     legacy:
       schema_path: stations_v2_0.yaml
@@ -32,7 +32,7 @@ swagger_parser:
         http_client: dio
         operation_filters:
           include_paths:
-          exclude_tags: []
+          exclude_tags: [ ]
     modern:
       schema_path: stations_v3_1.yaml
     latest:

@@ -7,8 +7,7 @@
     "get":
       "operationId": "getStation"
       "parameters":
-        -
-          "name": "scenario"
+        - "name": "scenario"
           "in": "path"
           "required": true
           "schema":

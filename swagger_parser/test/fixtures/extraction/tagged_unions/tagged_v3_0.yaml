@@ -2,13 +2,13 @@ openapi: 3.0.4
 info:
   title: Station readings
   version: '1'
-paths: {}
+paths: { }
 components:
   schemas:
     Reading:
       oneOf:
-      - "$ref": "#/components/schemas/Thermal"
-      - "$ref": "#/components/schemas/Probe"
+        - "$ref": "#/components/schemas/Thermal"
+        - "$ref": "#/components/schemas/Probe"
       discriminator:
         propertyName: reading-kind
         mapping:
@@ -16,8 +16,8 @@ components:
           air/backup~: "#/components/schemas/Thermal"
     ReportedReading:
       anyOf:
-      - "$ref": "#/components/schemas/Thermal"
-      - "$ref": "#/components/schemas/Probe"
+        - "$ref": "#/components/schemas/Thermal"
+        - "$ref": "#/components/schemas/Probe"
       discriminator:
         propertyName: reading-kind
         mapping:
@@ -26,8 +26,8 @@ components:
     Sample:
       type: object
       required:
-      - station
-      - reading-kind
+        - station
+        - reading-kind
       properties:
         station:
           type: string
@@ -35,32 +35,32 @@ components:
           type: string
     Thermal:
       allOf:
-      - "$ref": "#/components/schemas/Sample"
-      - type: object
-        required:
-        - degrees
-        properties:
-          degrees:
-            type: number
-          reading-kind:
-            type: string
-            enum:
-            - Thermal
-            - temperature
-            - air/backup~
+        - "$ref": "#/components/schemas/Sample"
+        - type: object
+          required:
+            - degrees
+          properties:
+            degrees:
+              type: number
+            reading-kind:
+              type: string
+              enum:
+                - Thermal
+                - temperature
+                - air/backup~
     Probe:
       allOf:
-      - "$ref": "#/components/schemas/Sample"
-      - type: object
-        properties:
-          readings:
-            type: array
-            items:
-              "$ref": "#/components/schemas/Reading"
+        - "$ref": "#/components/schemas/Sample"
+        - type: object
+          properties:
+            readings:
+              type: array
+              items:
+                "$ref": "#/components/schemas/Reading"
     Batch:
       type: object
       required:
-      - latest
+        - latest
       properties:
         latest:
           "$ref": "#/components/schemas/Reading"
@@ -70,14 +70,14 @@ components:
             "$ref": "#/components/schemas/ReportedReading"
     Recorded:
       anyOf:
-      - "$ref": "#/components/schemas/Thermal"
-      - "$ref": "#/components/schemas/Probe"
+        - "$ref": "#/components/schemas/Thermal"
+        - "$ref": "#/components/schemas/Probe"
       allOf:
-      - type: object
-        required:
-        - serial
-        properties:
-          serial:
-            type: integer
+        - type: object
+          required:
+            - serial
+          properties:
+            serial:
+              type: integer
       discriminator:
         propertyName: reading-kind

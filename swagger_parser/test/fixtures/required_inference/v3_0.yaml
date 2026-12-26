@@ -60,7 +60,7 @@ components:
           $ref: "#/components/schemas/NullableText"
         refDefault:
           $ref: "#/components/schemas/Count"
-        unknown: {}
+        unknown: { }
         externalNullable:
           $ref: "external_v3_0.yaml#/components/schemas/Nullable"
         externalDefault:
@@ -82,7 +82,7 @@ components:
           $ref: "#/components/schemas/NullableText"
         refDefault:
           $ref: "#/components/schemas/Count"
-        unknown: {}
+        unknown: { }
         externalNullable:
           $ref: "external_v3_0.yaml#/components/schemas/Nullable"
         externalDefault:
@@ -104,7 +104,7 @@ components:
           $ref: "#/components/schemas/NullableText"
         refDefault:
           $ref: "#/components/schemas/Count"
-        unknown: {}
+        unknown: { }
         externalNullable:
           $ref: "external_v3_0.yaml#/components/schemas/Nullable"
         externalDefault:

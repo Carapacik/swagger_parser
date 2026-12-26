@@ -33,8 +33,7 @@ paths:
     get:
       operationId: "search"
       parameters:
-        -
-          name: "point"
+        - name: "point"
           in: "query"
           required: true
           style: "deepObject"
@@ -119,15 +118,13 @@ components:
     AllOfPoint:
       type: "object"
       allOf:
-        -
-          type: "object"
+        - type: "object"
           required:
             - "latitude"
           properties:
             latitude:
               type: "number"
-        -
-          type: "object"
+        - type: "object"
           required:
             - "longitude"
           properties:
@@ -160,11 +157,9 @@ components:
           items:
             $ref: "#/components/schemas/GeoPoint"
           default:
-            -
-              latitude: 0
+            - latitude: 0
               longitude: 0
-            -
-              latitude: 1
+            - latitude: 1
               longitude: 2
         byName:
           type: "object"
@@ -182,16 +177,14 @@ components:
       properties:
         station:
           allOf:
-            -
-              $ref: "#/components/schemas/Station"
+            - $ref: "#/components/schemas/Station"
           default:
             requiredPoint:
               latitude: 0
               longitude: 0
             requiredId: "unknown"
             points:
-              -
-                latitude: 0
+              - latitude: 0
                 longitude: 0
       additionalProperties: false
     Envelope:
@@ -212,22 +205,16 @@ components:
       additionalProperties: false
     Place:
       oneOf:
-        -
-          $ref: "#/components/schemas/OptionalPoint"
-        -
-          type: "string"
+        - $ref: "#/components/schemas/OptionalPoint"
+        - type: "string"
     AnyPlace:
       anyOf:
-        -
-          $ref: "#/components/schemas/GeoPoint"
-        -
-          type: "string"
+        - $ref: "#/components/schemas/GeoPoint"
+        - type: "string"
     TaggedPlace:
       oneOf:
-        -
-          $ref: "#/components/schemas/TaggedPoint"
-        -
-          $ref: "#/components/schemas/Label"
+        - $ref: "#/components/schemas/TaggedPoint"
+        - $ref: "#/components/schemas/Label"
       discriminator:
         propertyName: "kind"
         mapping:

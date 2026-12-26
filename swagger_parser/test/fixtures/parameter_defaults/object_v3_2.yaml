@@ -7,16 +7,14 @@
     "get":
       "operationId": "filter"
       "parameters":
-        -
-          "name": "filter"
+        - "name": "filter"
           "in": "query"
           "required": false
           "schema":
             "$ref": "#/components/schemas/Filter"
           "style": "deepObject"
           "explode": true
-        -
-          "name": "items"
+        - "name": "items"
           "in": "query"
           "content":
             "application/json":
@@ -24,9 +22,8 @@
                 "type": "array"
                 "items":
                   "$ref": "#/components/schemas/Item"
-                "default": []
-        -
-          "name": "byName"
+                "default": [ ]
+        - "name": "byName"
           "in": "query"
           "content":
             "application/json":
@@ -34,7 +31,7 @@
                 "type": "object"
                 "additionalProperties":
                   "$ref": "#/components/schemas/Item"
-                "default": {}
+                "default": { }
       "responses":
         "200":
           "description": "Result"
@@ -48,8 +45,7 @@
       "tags":
         - "Batch"
       "parameters":
-        -
-          "name": "values"
+        - "name": "values"
           "in": "query"
           "content":
             "application/json":
@@ -60,7 +56,7 @@
                   "items":
                     "$ref": "#/components/schemas/Item"
                 "default":
-                  - []
+                  - [ ]
       "responses":
         "200":
           "description": "Result"

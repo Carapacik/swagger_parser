@@ -65,7 +65,7 @@ paths:
                   reading:
                     contentType: application/json
         responses:
-          '204': {}
+          '204': { }
 components:
   mediaTypes:
     EventStream:

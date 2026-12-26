@@ -12,24 +12,24 @@ import 'package:swagger_parser/src/extraction/api_definition.dart';
 import 'package:swagger_parser/src/generation/generation_exception.dart';
 import 'package:swagger_parser_core/swagger_parser_core.dart';
 
-part 'dart_identifiers.dart';
-part 'dart_documentation_mapper.dart';
-part 'dart_custom_type_mapper.dart';
-part 'dart_schema_scope.dart';
-part 'dart_required_inference.dart';
-part 'dart_schema_direction.dart';
-part 'dart_object_mapper.dart';
-part 'dart_default_mapper.dart';
 part 'dart_argument_default_mapper.dart';
-part 'dart_union_mapper.dart';
-part 'dart_discriminator_mapper.dart';
-part 'dart_unknown_mapper.dart';
-part 'dart_structural_union_mapper.dart';
-part 'dart_tuple_mapper.dart';
 part 'dart_client_mapper.dart';
+part 'dart_custom_type_mapper.dart';
+part 'dart_default_mapper.dart';
+part 'dart_discriminator_mapper.dart';
+part 'dart_documentation_mapper.dart';
+part 'dart_http_media_mapper.dart';
+part 'dart_identifiers.dart';
 part 'dart_layout.dart';
 part 'dart_model_selection.dart';
-part 'dart_http_media_mapper.dart';
+part 'dart_object_mapper.dart';
+part 'dart_required_inference.dart';
+part 'dart_schema_direction.dart';
+part 'dart_schema_scope.dart';
+part 'dart_structural_union_mapper.dart';
+part 'dart_tuple_mapper.dart';
+part 'dart_union_mapper.dart';
+part 'dart_unknown_mapper.dart';
 
 /// Maps API schemas and outbound operations to Dart declarations.
 interface class const DartModelMapper() {

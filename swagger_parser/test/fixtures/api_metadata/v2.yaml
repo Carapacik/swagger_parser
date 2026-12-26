@@ -94,7 +94,7 @@ paths:
             $ref: "#/definitions/Station"
   "/health":
     get:
-      tags: []
+      tags: [ ]
       responses:
         "200":
           description: "Found"

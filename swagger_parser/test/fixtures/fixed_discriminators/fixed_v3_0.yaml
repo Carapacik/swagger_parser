@@ -1,7 +1,7 @@
 info:
   title: "Fixed discriminator"
   version: "1"
-paths: {}
+paths: { }
 openapi: "3.0.4"
 components:
   schemas:
@@ -91,10 +91,8 @@ components:
           type: "string"
     Inherited:
       allOf:
-        -
-          $ref: "#/components/schemas/Base"
-        -
-          type: "object"
+        - $ref: "#/components/schemas/Base"
+        - type: "object"
           required:
             - "kind"
             - "platform"
@@ -184,10 +182,8 @@ components:
         propertyName: "kind"
     Stop:
       oneOf:
-        -
-          $ref: "#/components/schemas/RailStop"
-        -
-          $ref: "#/components/schemas/BusStop"
+        - $ref: "#/components/schemas/RailStop"
+        - $ref: "#/components/schemas/BusStop"
       discriminator:
         propertyName: "kind"
         mapping:
@@ -195,10 +191,8 @@ components:
           bus: "#/components/schemas/BusStop"
     Aliases:
       oneOf:
-        -
-          $ref: "#/components/schemas/AliasStop"
-        -
-          $ref: "#/components/schemas/OptionalStop"
+        - $ref: "#/components/schemas/AliasStop"
+        - $ref: "#/components/schemas/OptionalStop"
       discriminator:
         propertyName: "kind"
         mapping:
@@ -207,10 +201,8 @@ components:
           optional: "#/components/schemas/OptionalStop"
     Untagged:
       oneOf:
-        -
-          $ref: "#/components/schemas/Unmarked"
-        -
-          type: "object"
+        - $ref: "#/components/schemas/Unmarked"
+        - type: "object"
           required:
             - "kind"
             - "platform"
@@ -223,10 +215,8 @@ components:
               type: "integer"
     AnyStop:
       anyOf:
-        -
-          $ref: "#/components/schemas/Inherited"
-        -
-          $ref: "#/components/schemas/Wrapped"
+        - $ref: "#/components/schemas/Inherited"
+        - $ref: "#/components/schemas/Wrapped"
       discriminator:
         propertyName: "kind"
         mapping:
@@ -258,10 +248,8 @@ components:
           type: "string"
     TypedStop:
       oneOf:
-        -
-          $ref: "#/components/schemas/TypedRailStop"
-        -
-          $ref: "#/components/schemas/TypedBusStop"
+        - $ref: "#/components/schemas/TypedRailStop"
+        - $ref: "#/components/schemas/TypedBusStop"
       discriminator:
         propertyName: "type"
         mapping:

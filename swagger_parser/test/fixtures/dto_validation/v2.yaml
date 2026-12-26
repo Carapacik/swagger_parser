@@ -2,7 +2,7 @@ swagger: "2.0"
 info:
   title: "Validation"
   version: "1"
-paths: {}
+paths: { }
 definitions:
   Detail:
     type: "object"

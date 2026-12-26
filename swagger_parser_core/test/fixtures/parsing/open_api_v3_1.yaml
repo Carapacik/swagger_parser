@@ -27,7 +27,7 @@ components:
             summary: Accepted
             description: Queued event
             x-source: example
-      trace: {}
+      trace: { }
   responses:
     Accepted:
       description: Queued
@@ -39,7 +39,7 @@ components:
       type:
         - object
         - 'null'
-      required: []
+      required: [ ]
       properties:
         name:
           type: string
@@ -107,4 +107,4 @@ components:
       type: mutualTLS
       description: Client certificate
 security:
-  - cert: []
+  - cert: [ ]

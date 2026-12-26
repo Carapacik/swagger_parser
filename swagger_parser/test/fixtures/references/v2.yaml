@@ -5,25 +5,19 @@
 "paths":
   "/stations/{id}":
     "parameters":
-      -
-        "$ref": "#/parameters/IdAlias"
-      -
-        "$ref": "#/parameters/PathLimit"
+      - "$ref": "#/parameters/IdAlias"
+      - "$ref": "#/parameters/PathLimit"
     "get":
       "operationId": "lookup"
       "parameters":
-        -
-          "$ref": "#/parameters/LimitAlias"
+        - "$ref": "#/parameters/LimitAlias"
           "description": "Local limit."
           "summary": "Ignored parameter summary."
           "required": true
-        -
-          "$ref": "v2_targets.yaml#/parameters/Tag"
-        -
-          "$ref": "v2_targets.yaml#/parameters/HeaderLimit"
+        - "$ref": "v2_targets.yaml#/parameters/Tag"
+        - "$ref": "v2_targets.yaml#/parameters/HeaderLimit"
           "description": ""
-        -
-          "name": "query"
+        - "name": "query"
           "in": "query"
           "required": false
           "type": "string"
@@ -40,22 +34,19 @@
     "get":
       "operationId": "inlineLookup"
       "parameters":
-        -
-          "name": "id"
+        - "name": "id"
           "in": "path"
           "required": true
           "type": "string"
           "description": "Station key."
-        -
-          "name": "limit"
+        - "name": "limit"
           "in": "query"
           "required": false
           "type": "integer"
           "format": "int32"
           "default": 7
           "description": "Operation limit."
-        -
-          "name": "tag"
+        - "name": "tag"
           "in": "query"
           "required": false
           "type": "array"
@@ -66,10 +57,8 @@
             - "south"
           "description": "Repeated station tags."
           "collectionFormat": "multi"
-        -
-          "$ref": "v2_targets.yaml#/parameters/HeaderLimit"
-        -
-          "name": "query"
+        - "$ref": "v2_targets.yaml#/parameters/HeaderLimit"
+        - "name": "query"
           "in": "query"
           "required": false
           "type": "string"
@@ -80,8 +69,7 @@
     "post":
       "operationId": "login"
       "parameters":
-        -
-          "$ref": "v2_targets.yaml#/parameters/CredentialsBody"
+        - "$ref": "v2_targets.yaml#/parameters/CredentialsBody"
       "responses":
         "200":
           "$ref": "v2_targets.yaml#/responses/ExternalObject"
@@ -124,8 +112,7 @@
     "post":
       "operationId": "aliases"
       "parameters":
-        -
-          "name": "aliases"
+        - "name": "aliases"
           "in": "body"
           "required": true
           "schema":
@@ -141,10 +128,8 @@
       "consumes":
         - "application/x-www-form-urlencoded"
       "parameters":
-        -
-          "$ref": "v2_targets.yaml#/parameters/LoginField"
-        -
-          "$ref": "v2_targets.yaml#/parameters/PasswordField"
+        - "$ref": "v2_targets.yaml#/parameters/LoginField"
+        - "$ref": "v2_targets.yaml#/parameters/PasswordField"
       "responses":
         "200":
           "$ref": "v2_targets.yaml#/responses/ExternalObject"
@@ -154,10 +139,8 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "$ref": "v2_targets.yaml#/parameters/LoginField"
-        -
-          "$ref": "v2_targets.yaml#/parameters/PasswordField"
+        - "$ref": "v2_targets.yaml#/parameters/LoginField"
+        - "$ref": "v2_targets.yaml#/parameters/PasswordField"
       "responses":
         "200":
           "$ref": "v2_targets.yaml#/responses/ExternalObject"
@@ -206,10 +189,10 @@
     "maximum": 9
   "CountAlias":
     "$ref": "#/definitions/Count"
-  "FreeValue": {}
+  "FreeValue": { }
   "String":
     "type": "string"
-  "Object": {}
+  "Object": { }
   "List":
     "type": "array"
     "items":
@@ -241,10 +224,8 @@
     "$ref": "v2_targets.yaml#/definitions/Credentials"
   "LowerStation":
     "allOf":
-      -
-        "$ref": "#/definitions/station"
-      -
-        "type": "object"
+      - "$ref": "#/definitions/station"
+      - "type": "object"
         "required":
           - "height"
         "properties":

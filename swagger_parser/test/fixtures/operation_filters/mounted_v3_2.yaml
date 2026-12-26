@@ -7,4 +7,4 @@ paths:
   "/mounted/{id}":
     "$ref": path_item.yaml
 servers:
-- url: https://example.com
+  - url: https://example.com

@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Merge keys
   version: '1'
-paths: {}
+paths: { }
 x-cases:
   base: &base
     type: object
@@ -60,5 +60,5 @@ x-cases:
       - *nullable
       - *first
   empty:
-    <<: []
+    <<: [ ]
     type: string

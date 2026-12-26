@@ -2,12 +2,12 @@ openapi: "3.0.4"
 info:
   title: "Required inference"
   version: "1"
-paths: {}
+paths: { }
 components:
   schemas:
     Invalid:
       type: "object"
-      required: []
+      required: [ ]
       properties:
         name:
           type: "string"

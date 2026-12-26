@@ -13,6 +13,6 @@
   - "application/json"
 "produces":
   - "application/json"
-"definitions": {}
-"parameters": {}
-"responses": {}
+"definitions": { }
+"parameters": { }
+"responses": { }

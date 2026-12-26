@@ -7,8 +7,7 @@
     "post":
       "operationId": "echoEnvelope"
       "parameters":
-        -
-          "name": "body"
+        - "name": "body"
           "in": "body"
           "required": true
           "schema":
@@ -22,8 +21,7 @@
     "post":
       "operationId": "echoCode"
       "parameters":
-        -
-          "name": "body"
+        - "name": "body"
           "in": "body"
           "required": true
           "schema":
@@ -37,8 +35,7 @@
     "post":
       "operationId": "echoCodes"
       "parameters":
-        -
-          "name": "body"
+        - "name": "body"
           "in": "body"
           "required": true
           "schema":
@@ -56,8 +53,7 @@
     "post":
       "operationId": "echoExternal"
       "parameters":
-        -
-          "name": "body"
+        - "name": "body"
           "in": "body"
           "required": true
           "schema":
@@ -71,8 +67,7 @@
     "get":
       "operationId": "parameters"
       "parameters":
-        -
-          "name": "code"
+        - "name": "code"
           "in": "path"
           "required": true
           "type": "integer"
@@ -80,8 +75,7 @@
             - 0
             - 1
             - 2
-        -
-          "name": "mode"
+        - "name": "mode"
           "in": "query"
           "required": true
           "type": "string"
@@ -89,8 +83,7 @@
             - "north-bound"
             - "south"
             - ""
-        -
-          "name": "X-Flag"
+        - "name": "X-Flag"
           "in": "header"
           "required": true
           "type": "boolean"
@@ -107,8 +100,7 @@
       "consumes":
         - "application/x-www-form-urlencoded"
       "parameters":
-        -
-          "name": "code"
+        - "name": "code"
           "in": "formData"
           "required": true
           "type": "integer"
@@ -116,8 +108,7 @@
             - 0
             - 1
             - 2
-        -
-          "name": "mode"
+        - "name": "mode"
           "in": "formData"
           "required": true
           "type": "string"
@@ -125,8 +116,7 @@
             - "north-bound"
             - "south"
             - ""
-        -
-          "name": "flag"
+        - "name": "flag"
           "in": "formData"
           "required": true
           "type": "boolean"
@@ -143,8 +133,7 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "name": "code"
+        - "name": "code"
           "in": "formData"
           "required": true
           "type": "integer"
@@ -152,8 +141,7 @@
             - 0
             - 1
             - 2
-        -
-          "name": "mode"
+        - "name": "mode"
           "in": "formData"
           "required": true
           "type": "string"
@@ -161,8 +149,7 @@
             - "north-bound"
             - "south"
             - ""
-        -
-          "name": "flag"
+        - "name": "flag"
           "in": "formData"
           "required": true
           "type": "boolean"
@@ -231,19 +218,15 @@
       - 2
   "NarrowCode":
     "allOf":
-      -
-        "$ref": "#/definitions/Code"
-      -
-        "type": "integer"
+      - "$ref": "#/definitions/Code"
+      - "type": "integer"
         "enum":
           - 1
           - 2
   "NarrowText":
     "allOf":
-      -
-        "$ref": "#/definitions/InferredText"
-      -
-        "type": "string"
+      - "$ref": "#/definitions/InferredText"
+      - "type": "string"
         "enum":
           - "a\n\"\\$"
   "Envelope":
@@ -321,12 +304,10 @@
         "$ref": "#/definitions/IntegralCode"
   "ImpossibleCode":
     "allOf":
-      -
-        "type": "integer"
+      - "type": "integer"
         "enum":
           - 1
-      -
-        "type": "integer"
+      - "type": "integer"
         "enum":
           - 2
   "IntegralCode":

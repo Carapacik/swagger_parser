@@ -303,7 +303,7 @@
         "type": "integer"
       "number":
         "type": "number"
-      "free": {}
+      "free": { }
       "word":
         "$ref": "#/definitions/Words"
       "signed":

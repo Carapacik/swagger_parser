@@ -7,18 +7,14 @@
     "get":
       "operationId": "getStation"
       "parameters":
-        -
-          "name": "id"
+        - "name": "id"
           "in": "path"
           "required": true
           "schema":
             "type": "string"
-        -
-          "$ref": "#/components/parameters/RequestId"
-        -
-          "$ref": "#/components/parameters/Revision"
-        -
-          "name": "authorization"
+        - "$ref": "#/components/parameters/RequestId"
+        - "$ref": "#/components/parameters/Revision"
+        - "name": "authorization"
           "in": "header"
           "schema":
             "type": "string"
@@ -31,20 +27,16 @@
                 "$ref": "#/components/schemas/Station"
   "/station":
     "parameters":
-      -
-        "name": "x-request-id"
+      - "name": "x-request-id"
         "in": "header"
         "schema":
           "type": "integer"
     "get":
       "operationId": "lookupStation"
       "parameters":
-        -
-          "$ref": "#/components/parameters/RequestId"
-        -
-          "$ref": "#/components/parameters/Revision"
-        -
-          "name": "authorization"
+        - "$ref": "#/components/parameters/RequestId"
+        - "$ref": "#/components/parameters/Revision"
+        - "name": "authorization"
           "in": "header"
           "schema":
             "type": "string"
@@ -141,7 +133,7 @@
           "description": "Result."
           "content":
             "application/json":
-              "schema": {}
+              "schema": { }
   "/multi-status":
     "get":
       "operationId": "multiStatus"

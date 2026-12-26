@@ -2,8 +2,7 @@ swagger_parser:
   input: "objects_v2_0.yaml"
   generation:
     type_mappings:
-      -
-        schema: "#/definitions/GeoPoint"
+      - schema: "#/definitions/GeoPoint"
         dart_type: "GeoPoint"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:
@@ -11,20 +10,17 @@ swagger_parser:
           from_json: "geoPointFromJson"
           to_json: "geoPointToJson"
         defaults:
-          -
-            value:
+          - value:
               latitude: 0
               longitude: 0
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "origin"
-          -
-            value:
+          - value:
               latitude: 1
               longitude: 2
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "east"
-      -
-        schema: "#/definitions/NullablePoint"
+      - schema: "#/definitions/NullablePoint"
         dart_type: "GeoPoint"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:
@@ -32,20 +28,17 @@ swagger_parser:
           from_json: "geoPointFromJson"
           to_json: "geoPointToJson"
         defaults:
-          -
-            value:
+          - value:
               latitude: 0
               longitude: 0
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "origin"
-          -
-            value:
+          - value:
               latitude: 1
               longitude: 2
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "east"
-      -
-        schema: "#/definitions/OptionalPoint"
+      - schema: "#/definitions/OptionalPoint"
         dart_type: "GeoPoint"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:
@@ -53,20 +46,17 @@ swagger_parser:
           from_json: "geoPointFromJson"
           to_json: "geoPointToJson"
         defaults:
-          -
-            value:
+          - value:
               latitude: 0
               longitude: 0
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "origin"
-          -
-            value:
+          - value:
               latitude: 1
               longitude: 2
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "east"
-      -
-        schema: "#/definitions/AllOfPoint"
+      - schema: "#/definitions/AllOfPoint"
         dart_type: "GeoPoint"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:
@@ -74,20 +64,17 @@ swagger_parser:
           from_json: "geoPointFromJson"
           to_json: "geoPointToJson"
         defaults:
-          -
-            value:
+          - value:
               latitude: 0
               longitude: 0
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "origin"
-          -
-            value:
+          - value:
               latitude: 1
               longitude: 2
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "east"
-      -
-        schema: "#/definitions/StationId"
+      - schema: "#/definitions/StationId"
         dart_type: "StationId"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:
@@ -95,12 +82,10 @@ swagger_parser:
           from_json: "stationIdFromJson"
           to_json: "stationIdToJson"
         defaults:
-          -
-            value: "unknown"
+          - value: "unknown"
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "unknownStationId"
-      -
-        schema: "#/definitions/NullableId"
+      - schema: "#/definitions/NullableId"
         dart_type: "StationId"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:
@@ -108,12 +93,10 @@ swagger_parser:
           from_json: "stationIdFromJson"
           to_json: "stationIdToJson"
         defaults:
-          -
-            value: "unknown"
+          - value: "unknown"
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "unknownStationId"
-      -
-        schema: "#/definitions/NullId"
+      - schema: "#/definitions/NullId"
         dart_type: "StationId"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:
@@ -121,12 +104,10 @@ swagger_parser:
           from_json: "stationIdFromJson"
           to_json: "stationIdToJson"
         defaults:
-          -
-            value: "unknown"
+          - value: "unknown"
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "unknownStationId"
-      -
-        schema: "#/definitions/PlainId"
+      - schema: "#/definitions/PlainId"
         dart_type: "StationId"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:
@@ -134,20 +115,17 @@ swagger_parser:
           from_json: "stationIdFromJson"
           to_json: "stationIdToJson"
         defaults:
-          -
-            value: "unknown"
+          - value: "unknown"
             import: "package:swagger_parser_tests/object_defaults.dart"
             constant: "unknownStationId"
-      -
-        schema: "#/definitions/Envelope"
+      - schema: "#/definitions/Envelope"
         dart_type: "Envelope"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:
           import: "package:swagger_parser_tests/object_codecs.dart"
           from_json: "envelopeFromJson"
           to_json: "envelopeToJson"
-      -
-        schema: "#/definitions/TaggedPoint"
+      - schema: "#/definitions/TaggedPoint"
         dart_type: "TaggedCoordinate"
         import: "package:swagger_parser_tests/object_types.dart"
         codec:

@@ -6,16 +6,16 @@ components:
   schemas:
     State:
       oneOf:
-      - "$ref": "./tagged_sensor.json#sensor"
-      - type: object
-        required:
-        - kind
-        - code
-        properties:
-          kind:
-            const: offline
-          code:
-            type: integer
+        - "$ref": "./tagged_sensor.json#sensor"
+        - type: object
+          required:
+            - kind
+            - code
+          properties:
+            kind:
+              const: offline
+            code:
+              type: integer
       discriminator:
         propertyName: kind
         mapping:
@@ -26,7 +26,7 @@ components:
       properties:
         value:
           anyOf:
-          - "$ref": "./tagged_sensor.json#sensor"
+            - "$ref": "./tagged_sensor.json#sensor"
           discriminator:
             propertyName: kind
             mapping:

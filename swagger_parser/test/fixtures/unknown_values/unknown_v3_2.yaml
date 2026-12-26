@@ -72,12 +72,9 @@ components:
       type: "object"
     Stop:
       oneOf:
-        -
-          $ref: "#/components/schemas/Rail"
-        -
-          $ref: "#/components/schemas/Bus"
-        -
-          $ref: "#/components/schemas/Alias"
+        - $ref: "#/components/schemas/Rail"
+        - $ref: "#/components/schemas/Bus"
+        - $ref: "#/components/schemas/Alias"
       discriminator:
         propertyName: "kind"
         mapping:
@@ -163,10 +160,8 @@ components:
           type: "integer"
     DeclaredStop:
       oneOf:
-        -
-          $ref: "#/components/schemas/Rail"
-        -
-          $ref: "#/components/schemas/DeclaredFallback"
+        - $ref: "#/components/schemas/Rail"
+        - $ref: "#/components/schemas/DeclaredFallback"
       discriminator:
         propertyName: "kind"
         mapping:

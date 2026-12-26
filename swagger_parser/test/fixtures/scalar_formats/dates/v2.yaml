@@ -2,7 +2,7 @@ swagger: "2.0"
 info:
   title: "V1 regressions"
   version: "1"
-paths: {}
+paths: { }
 definitions:
   CalendarDate:
     type: "string"

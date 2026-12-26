@@ -11,4 +11,4 @@ paths:
         '200':
           description: OK
 servers:
-- url: https://example.com
+  - url: https://example.com

@@ -6,7 +6,7 @@
   - "application/json"
 "consumes":
   - "application/json"
-"paths": {}
+"paths": { }
 "definitions":
   "Invalid":
     "type": "object"

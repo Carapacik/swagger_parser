@@ -14,9 +14,9 @@ swagger_parser:
     decode_responses_in_background: true
     operation_filters:
       include_paths:
-      - "/stations/**"
+        - "/stations/**"
       exclude_tags:
-      - Internal
+        - Internal
   inputs:
     legacy:
       schema_path: stations_v2_0.yaml
@@ -34,7 +34,7 @@ swagger_parser:
         decode_responses_in_background: false
         operation_filters:
           include_paths:
-          exclude_tags: []
+          exclude_tags: [ ]
     modern:
       schema_path: stations_v3_1.yaml
     latest:

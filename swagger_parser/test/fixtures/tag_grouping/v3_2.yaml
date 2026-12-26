@@ -103,7 +103,7 @@ paths:
   "/health":
     get:
       operationId: "health"
-      tags: []
+      tags: [ ]
       responses:
         "200":
           description: "Found"

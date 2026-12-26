@@ -12,7 +12,7 @@ components:
       type: object
       additionalProperties: false
       required:
-      - id
+        - id
       properties:
         id:
           type: string
@@ -22,4 +22,4 @@ components:
         note:
           type: string
 servers:
-- url: https://example.test
+  - url: https://example.test

@@ -9,12 +9,12 @@ paths:
       operationId: getStation
       summary: Get a station.
       tags:
-      - Stations
+        - Stations
       parameters:
-      - name: id
-        in: path
-        required: true
-        type: string
+        - name: id
+          in: path
+          required: true
+          type: string
       responses:
         '200':
           description: Station
@@ -31,7 +31,7 @@ definitions:
     type: object
     additionalProperties: false
     required:
-    - id
+      - id
     properties:
       id:
         type: string
@@ -42,6 +42,6 @@ definitions:
         type: string
 host: example.test
 schemes:
-- https
+  - https
 produces:
-- application/json
+  - application/json

@@ -2,7 +2,7 @@ swagger: "2.0"
 info:
   title: "Required inference"
   version: "1"
-paths: {}
+paths: { }
 produces:
   - "application/json"
 consumes:
@@ -10,7 +10,7 @@ consumes:
 definitions:
   Invalid:
     type: "object"
-    required: []
+    required: [ ]
     properties:
       name:
         type: "string"

@@ -1,7 +1,7 @@
 info:
   title: "Fixed discriminator"
   version: "1"
-paths: {}
+paths: { }
 swagger: "2.0"
 definitions:
   RailStop:
@@ -92,10 +92,8 @@ definitions:
         type: "string"
   Inherited:
     allOf:
-      -
-        $ref: "#/definitions/Base"
-      -
-        type: "object"
+      - $ref: "#/definitions/Base"
+      - type: "object"
         required:
           - "kind"
           - "platform"

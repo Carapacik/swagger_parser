@@ -2,4 +2,4 @@
 input: routes_v3_2.yaml
 generation:
   operation_filters:
-    unknown: []
+    unknown: [ ]

@@ -10,12 +10,12 @@ paths:
         '200':
           description: Report
           content:
-            application/pdf: {}
+            application/pdf: { }
             application/json:
               schema:
                 type: integer
         '404':
           description: No report
           content:
-            text/plain: {}
-            application/pdf: {}
+            text/plain: { }
+            application/pdf: { }

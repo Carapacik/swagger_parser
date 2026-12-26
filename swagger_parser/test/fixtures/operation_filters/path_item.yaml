@@ -2,14 +2,14 @@
 get:
   operationId: externalRoute
   tags:
-  - External
-  - Public
+    - External
+    - Public
   responses:
     '200':
       description: OK
 parameters:
-- name: id
-  in: path
-  required: true
-  schema:
-    type: string
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string

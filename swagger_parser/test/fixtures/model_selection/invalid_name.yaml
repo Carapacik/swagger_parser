@@ -1,5 +1,4 @@
 "schema_path": "v3_2.yaml"
 "generation":
   "exclude_parameters":
-    -
-      "in": "query"
+    - "in": "query"

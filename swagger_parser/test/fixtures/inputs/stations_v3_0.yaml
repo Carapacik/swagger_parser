@@ -9,13 +9,13 @@ paths:
       operationId: getStation
       summary: Get a station.
       tags:
-      - Stations
+        - Stations
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
         '200':
           description: Station
@@ -35,7 +35,7 @@ components:
       type: object
       additionalProperties: false
       required:
-      - id
+        - id
       properties:
         id:
           type: string
@@ -45,4 +45,4 @@ components:
         note:
           type: string
 servers:
-- url: https://example.test
+  - url: https://example.test

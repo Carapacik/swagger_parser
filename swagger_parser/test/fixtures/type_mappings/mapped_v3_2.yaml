@@ -7,22 +7,19 @@ paths:
     get:
       operationId: "getStation"
       parameters:
-        -
-          name: "id"
+        - name: "id"
           in: "path"
           required: true
           schema:
             type: "string"
             format: "station-id"
-        -
-          name: "X-Station"
+        - name: "X-Station"
           in: "header"
           required: true
           schema:
             type: "string"
             format: "station-id"
-        -
-          name: "ids"
+        - name: "ids"
           in: "query"
           required: true
           schema:
@@ -200,11 +197,9 @@ components:
           type: "string"
     Choice:
       oneOf:
-        -
-          title: "Id"
+        - title: "Id"
           $ref: "#/components/schemas/StationId"
-        -
-          title: "Count"
+        - title: "Count"
           $ref: "#/components/schemas/Count"
     WireId:
       type: "string"
@@ -224,16 +219,12 @@ components:
       additionalProperties: false
     AnyChoice:
       anyOf:
-        -
-          $ref: "#/components/schemas/StationId"
-        -
-          $ref: "#/components/schemas/Count"
+        - $ref: "#/components/schemas/StationId"
+        - $ref: "#/components/schemas/Count"
     Pair:
       type: "array"
       prefixItems:
-        -
-          $ref: "#/components/schemas/StationId"
-        -
-          $ref: "#/components/schemas/Count"
+        - $ref: "#/components/schemas/StationId"
+        - $ref: "#/components/schemas/Count"
       items: false
       minItems: 2

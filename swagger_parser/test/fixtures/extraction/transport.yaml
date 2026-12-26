@@ -5,14 +5,14 @@ info:
 servers:
   - url: /default
 security:
-  - token: []
+  - token: [ ]
 paths:
   /uploads:
     servers:
       - url: /uploads
     additionalOperations:
       Report:
-        security: []
+        security: [ ]
         requestBody:
           content:
             multipart/form-data:

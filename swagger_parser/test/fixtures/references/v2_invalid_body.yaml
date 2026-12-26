@@ -10,7 +10,6 @@
         "204":
           "description": "No body."
       "parameters":
-        -
-          "name": "body"
+        - "name": "body"
           "in": "body"
           "required": true

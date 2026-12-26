@@ -2,7 +2,7 @@ openapi: "3.1.2"
 info:
   title: "Unsupported validation"
   version: "1"
-paths: {}
+paths: { }
 components:
   schemas:
     Station:

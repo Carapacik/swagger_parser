@@ -18,4 +18,4 @@ inputs:
     generation:
       templates:
         stations/models/stations_page.dart: plain.mustache
-        files: []
+        files: [ ]

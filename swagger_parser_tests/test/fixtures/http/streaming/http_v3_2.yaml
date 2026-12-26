@@ -5,14 +5,14 @@ info:
 servers:
   - url: https://stations.example
 security:
-  - token: []
+  - token: [ ]
 paths:
   /search:
     query:
       operationId: search
       servers:
         - url: https://search.example
-      security: []
+      security: [ ]
       requestBody:
         required: true
         content:
@@ -226,12 +226,12 @@ paths:
       requestBody:
         required: true
         content:
-          application/octet-stream: {}
+          application/octet-stream: { }
       responses:
         '200':
           description: Uploaded bytes
           content:
-            application/octet-stream: {}
+            application/octet-stream: { }
   /events:
     get:
       operationId: events

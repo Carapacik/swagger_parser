@@ -9,20 +9,17 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "name": "photo"
+        - "name": "photo"
           "in": "formData"
           "required": true
           "type": "file"
           "description": "Upload bytes."
-        -
-          "name": "label"
+        - "name": "label"
           "in": "formData"
           "required": true
           "type": "string"
           "description": "Required label."
-        -
-          "name": "note"
+        - "name": "note"
           "in": "formData"
           "required": false
           "type": "string"
@@ -36,20 +33,17 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "name": "photo"
+        - "name": "photo"
           "in": "formData"
           "required": false
           "type": "file"
           "description": "Upload bytes."
-        -
-          "name": "label"
+        - "name": "label"
           "in": "formData"
           "required": true
           "type": "string"
           "description": "Required label."
-        -
-          "name": "note"
+        - "name": "note"
           "in": "formData"
           "required": false
           "type": "string"
@@ -63,13 +57,11 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "name": "photo$main"
+        - "name": "photo$main"
           "in": "formData"
           "required": true
           "type": "file"
-        -
-          "name": "class"
+        - "name": "class"
           "in": "formData"
           "required": false
           "type": "string"
@@ -82,13 +74,11 @@
       "consumes":
         - "application/x-www-form-urlencoded"
       "parameters":
-        -
-          "name": "name"
+        - "name": "name"
           "in": "formData"
           "required": true
           "type": "string"
-        -
-          "name": "note"
+        - "name": "note"
           "in": "formData"
           "required": false
           "type": "string"
@@ -101,16 +91,14 @@
       "consumes":
         - "application/x-www-form-urlencoded"
       "parameters":
-        -
-          "name": "tags"
+        - "name": "tags"
           "in": "formData"
           "required": true
           "type": "array"
           "items":
             "type": "string"
           "collectionFormat": "multi"
-        -
-          "name": "note"
+        - "name": "note"
           "in": "formData"
           "required": false
           "type": "string"
@@ -123,8 +111,7 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "name": "mode"
+        - "name": "mode"
           "in": "formData"
           "required": false
           "type": "string"
@@ -133,8 +120,7 @@
             - ""
             - null
           "x-nullable": true
-        -
-          "name": "code"
+        - "name": "code"
           "in": "formData"
           "required": false
           "type": "integer"
@@ -152,26 +138,22 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "name": "requiredText"
+        - "name": "requiredText"
           "in": "formData"
           "required": true
           "type": "string"
           "x-nullable": true
-        -
-          "name": "optionalText"
+        - "name": "optionalText"
           "in": "formData"
           "required": false
           "type": "string"
           "x-nullable": true
-        -
-          "name": "requiredFile"
+        - "name": "requiredFile"
           "in": "formData"
           "required": true
           "type": "file"
           "x-nullable": true
-        -
-          "name": "optionalFile"
+        - "name": "optionalFile"
           "in": "formData"
           "required": false
           "type": "file"
@@ -185,12 +167,9 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "$ref": "#/parameters/Photo"
-        -
-          "$ref": "#/parameters/Label"
-        -
-          "$ref": "#/parameters/Note"
+        - "$ref": "#/parameters/Photo"
+        - "$ref": "#/parameters/Label"
+        - "$ref": "#/parameters/Note"
       "responses":
         "204":
           "description": "Saved."
@@ -200,20 +179,17 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "name": "photo"
+        - "name": "photo"
           "in": "formData"
           "required": true
           "type": "file"
           "description": "Upload bytes."
-        -
-          "name": "label"
+        - "name": "label"
           "in": "formData"
           "required": true
           "type": "string"
           "description": "Required label."
-        -
-          "name": "note"
+        - "name": "note"
           "in": "formData"
           "required": false
           "type": "string"

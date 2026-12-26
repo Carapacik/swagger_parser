@@ -62,7 +62,7 @@ components:
           $ref: "#/components/schemas/NullableText"
         refDefault:
           $ref: "#/components/schemas/Count"
-        unknown: {}
+        unknown: { }
         externalNullable:
           $ref: "external_v3_2.yaml#/components/schemas/Nullable"
         externalDefault:
@@ -85,12 +85,12 @@ components:
           $ref: "#/components/schemas/NullableText"
         refDefault:
           $ref: "#/components/schemas/Count"
-        unknown: {}
+        unknown: { }
         externalNullable:
           $ref: "external_v3_2.yaml#/components/schemas/Nullable"
         externalDefault:
           $ref: "external_v3_2.yaml#/components/schemas/Default"
-      required: []
+      required: [ ]
     Partial:
       type: "object"
       properties:
@@ -109,7 +109,7 @@ components:
           $ref: "#/components/schemas/NullableText"
         refDefault:
           $ref: "#/components/schemas/Count"
-        unknown: {}
+        unknown: { }
         externalNullable:
           $ref: "external_v3_2.yaml#/components/schemas/Nullable"
         externalDefault:
@@ -138,7 +138,7 @@ components:
           properties:
             extra:
               type: "string"
-          required: []
+          required: [ ]
     AllPartial:
       allOf:
         - type: "object"
@@ -152,7 +152,7 @@ components:
             second:
               type: "integer"
     AllParentEmpty:
-      required: []
+      required: [ ]
       allOf:
         - $ref: "#/components/schemas/Base"
         - type: "object"
@@ -209,7 +209,7 @@ components:
           properties:
             a:
               type: "string"
-          required: []
+          required: [ ]
         - type: "object"
           properties:
             b:
@@ -402,4 +402,4 @@ components:
         "required_default":
           "type": "integer"
           "default": 7
-      "required": []
+      "required": [ ]

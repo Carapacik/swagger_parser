@@ -2,7 +2,7 @@ swagger: "2.0"
 info:
   title: "Collections and composition"
   version: "1"
-paths: {}
+paths: { }
 definitions:
   Conflict:
     allOf:

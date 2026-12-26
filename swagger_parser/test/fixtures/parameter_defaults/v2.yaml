@@ -7,14 +7,12 @@
     "get":
       "operationId": "getNative"
       "parameters":
-        -
-          "name": "id"
+        - "name": "id"
           "in": "path"
           "required": true
           "type": "string"
           "default": "ignored"
-        -
-          "name": "limit"
+        - "name": "limit"
           "in": "query"
           "required": false
           "type": "integer"
@@ -28,32 +26,27 @@
     "get":
       "operationId": "getStations"
       "parameters":
-        -
-          "name": "requiredLimit"
+        - "name": "requiredLimit"
           "in": "query"
           "required": true
           "type": "integer"
           "default": 9
-        -
-          "name": "limit"
+        - "name": "limit"
           "in": "query"
           "required": false
           "type": "integer"
           "default": 25
-        -
-          "name": "archived"
+        - "name": "archived"
           "in": "query"
           "required": false
           "type": "boolean"
           "default": false
-        -
-          "name": "label"
+        - "name": "label"
           "in": "query"
           "required": false
           "type": "string"
           "default": "North $1"
-        -
-          "name": "status"
+        - "name": "status"
           "in": "query"
           "required": false
           "type": "string"
@@ -61,8 +54,7 @@
             - "active"
             - "paused"
           "default": "active"
-        -
-          "name": "tags"
+        - "name": "tags"
           "in": "query"
           "required": false
           "type": "array"
@@ -72,14 +64,12 @@
             - "north"
             - "west"
           "collectionFormat": "multi"
-        -
-          "name": "X-Region"
+        - "name": "X-Region"
           "in": "header"
           "required": false
           "type": "string"
           "default": "west"
-        -
-          "name": "stationId"
+        - "name": "stationId"
           "in": "query"
           "required": false
           "type": "string"
@@ -101,26 +91,22 @@
       "consumes":
         - "application/x-www-form-urlencoded"
       "parameters":
-        -
-          "name": "token"
+        - "name": "token"
           "in": "formData"
           "required": true
           "type": "string"
           "default": "ignored"
-        -
-          "name": "count"
+        - "name": "count"
           "in": "formData"
           "required": false
           "type": "integer"
           "default": 3
-        -
-          "name": "enabled"
+        - "name": "enabled"
           "in": "formData"
           "required": false
           "type": "boolean"
           "default": false
-        -
-          "name": "label"
+        - "name": "label"
           "in": "formData"
           "required": false
           "type": "string"
@@ -136,32 +122,27 @@
       "consumes":
         - "multipart/form-data"
       "parameters":
-        -
-          "name": "token"
+        - "name": "token"
           "in": "formData"
           "required": true
           "type": "string"
           "default": "ignored"
-        -
-          "name": "count"
+        - "name": "count"
           "in": "formData"
           "required": false
           "type": "integer"
           "default": 3
-        -
-          "name": "enabled"
+        - "name": "enabled"
           "in": "formData"
           "required": false
           "type": "boolean"
           "default": false
-        -
-          "name": "label"
+        - "name": "label"
           "in": "formData"
           "required": false
           "type": "string"
           "default": "default label"
-        -
-          "name": "file"
+        - "name": "file"
           "in": "formData"
           "required": true
           "type": "file"
@@ -174,8 +155,7 @@
           "schema":
             "$ref": "#/definitions/Station"
       "parameters":
-        -
-          "name": "body"
+        - "name": "body"
           "in": "body"
           "required": false
           "schema":

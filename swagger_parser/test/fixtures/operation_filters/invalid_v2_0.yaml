@@ -12,6 +12,6 @@ paths:
           description: OK
 host: example.com
 schemes:
-- https
+  - https
 produces:
-- application/json
+  - application/json

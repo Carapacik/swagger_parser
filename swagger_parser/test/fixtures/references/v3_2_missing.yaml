@@ -10,6 +10,6 @@
         "200":
           "$ref": "#/components/responses/A"
 "components":
-  "schemas": {}
-  "parameters": {}
-  "responses": {}
+  "schemas": { }
+  "parameters": { }
+  "responses": { }

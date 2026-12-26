@@ -2,7 +2,7 @@ openapi: "3.2.1"
 info:
   title: "Collections and composition"
   version: "1"
-paths: {}
+paths: { }
 components:
   schemas:
     Conflict:

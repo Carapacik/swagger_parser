@@ -3,7 +3,7 @@
   "title": "Path metadata"
   "version": "1"
 "security":
-  - "token": []
+  - "token": [ ]
 "paths":
   "/items/{id}":
     "x-label": "metadata"
@@ -35,7 +35,7 @@
           "description": "Done"
     "post":
       "operationId": "saveItems"
-      "security": []
+      "security": [ ]
       "responses":
         "204":
           "description": "Done"
@@ -49,8 +49,8 @@
     "get":
       "operationId": "readAlternative"
       "security":
-        - "token": []
-        - "other": []
+        - "token": [ ]
+        - "other": [ ]
       "responses":
         "204":
           "description": "Done"

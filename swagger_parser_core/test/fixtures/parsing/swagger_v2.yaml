@@ -47,10 +47,10 @@ paths:
       deprecated: false
       schemes:
         - https
-      consumes: []
+      consumes: [ ]
       produces:
         - application/json
-      security: []
+      security: [ ]
       parameters:
         - name: fields
           in: query
@@ -220,6 +220,6 @@ securityDefinitions:
       read: Read pets
       x-scope: Extra scope
 security:
-  - apiKey: []
+  - apiKey: [ ]
   - oauth:
       - read

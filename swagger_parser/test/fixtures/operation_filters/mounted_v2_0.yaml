@@ -8,6 +8,6 @@ paths:
     "$ref": path_item_v2_0.yaml
 host: example.com
 schemes:
-- https
+  - https
 produces:
-- application/json
+  - application/json
