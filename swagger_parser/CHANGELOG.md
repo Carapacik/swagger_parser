@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+* Warns when a `oneOf` branch matches only null and another branch also
+  matches null. Generation continues. The decoder still rejects ambiguous
+  input. See [Unreachable null variants](GUIDE.md#unreachable-null-variants).
+
 ## 2.5.0
 
 * Adds `generation.optional_null_handling` for all four DTO serializers.

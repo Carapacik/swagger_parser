@@ -50,6 +50,24 @@ void main() {
     expect(() => api.Holder.fromJson({...required, 'overlap': null}),
       throwsA(predicate<Object>((error) => error.toString().contains('Expected exactly one HolderOverlap variant'))));
   });
+  test('rejects null when an empty schema also matches it', () {
+    for (final variant in const <api.ThingData>[
+      api.ThingDataNull(null),
+      api.ThingDataJsonNode(null),
+    ]) {
+      final json = variant.toJson();
+      expect(json, isNull);
+      expect(() => api.ThingData.fromJson(json), throwsFormatException);
+    }
+    expect(() => api.Thing.fromJson({'data': null}),
+      throwsA(predicate<Object>((error) => error.toString().contains('Expected exactly one ThingData variant'))));
+    for (final data in [true, 1, 2.5, 'text', [null], {'key': null}]) {
+      final json = <String, dynamic>{'data': data};
+      final thing = api.Thing.fromJson(json);
+      expect(thing.data, isA<api.ThingDataJsonNode>());
+      expect(thing.toJson(), json);
+    }
+  });
 }
 ''';
 

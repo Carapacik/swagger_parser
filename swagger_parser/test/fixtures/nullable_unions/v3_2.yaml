@@ -13,6 +13,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Holder'
+  /thing:
+    post:
+      operationId: postThing
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Thing'
+      responses:
+        '200':
+          description: Result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Thing'
 components:
   schemas:
     Card:
@@ -135,6 +150,34 @@ components:
                 - string
                 - 'null'
             - const: null
+        overlapEnum:
+          oneOf:
+            - {}
+            - enum:
+                - null
+            - $ref: '#/components/schemas/OnlyNull'
+        inclusive:
+          anyOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/JsonNode'
+        disjoint:
+          oneOf:
+            - type: 'null'
+            - allOf:
+                - $ref: '#/components/schemas/JsonNode'
+                - type: string
+    OnlyNull:
+      type: 'null'
+    JsonNode: {}
+    Thing:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/JsonNode'
     Other:
       type: object
       required:

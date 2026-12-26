@@ -1274,6 +1274,41 @@ final original = contact.toJson();
 The `anyOf` DTO snapshots the input. Getters decode independent views.
 `toJson()` returns a detached copy, including unknown keys and explicit nulls.
 
+### Unreachable null variants
+
+The generator reports `unreachableOneOfVariant` when it detects a branch
+that matches only `null` and another branch that also matches `null`.
+It recognizes `type: 'null'`, `const: null`, and `enum: [null]` and follows
+`$ref` links. The warning points to the null-only branch. Generation continues.
+
+In this OpenAPI 3.1 example, the empty schema accepts every JSON value,
+including `null`.
+
+```yaml
+components:
+  schemas:
+    JsonNode: {}
+    Thing:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/JsonNode'
+```
+
+`ThingDataNull(null).toJson()` returns `null`. Both branches match that value,
+so `ThingData.fromJson(null)` throws `FormatException`. The
+`unmatched_union_values: preserve` setting applies only when no branch matches.
+
+To accept any JSON value, replace the `oneOf` block with a direct `$ref` to
+`JsonNode`. Keep `data` in `required` if the key must be present. Use `anyOf`
+if you need multiple alternatives and allow overlapping matches.
+
+### Matching rules
+
 Predicates check JSON types, required keys, properties, additional properties,
 array items, scalar `enum` and `const`, ranges, lengths, counts, and patterns.
 They follow references and apply `allOf` and adjacent constraints.

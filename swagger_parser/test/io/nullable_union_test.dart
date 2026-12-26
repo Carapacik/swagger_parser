@@ -31,7 +31,23 @@ void main() {
             format,
             serializer,
           );
-          expect(result.diagnostics, isEmpty);
+          const schemas = '/components/schemas';
+          expect(
+            result.diagnostics.map((warning) => warning.documentPath),
+            unorderedEquals([
+              '$schemas/Holder/properties/overlap/oneOf/1',
+              '$schemas/Holder/properties/overlapConst/oneOf/1',
+              '$schemas/Holder/properties/overlapEnum/oneOf/1',
+              '$schemas/Holder/properties/overlapEnum/oneOf/2',
+              '$schemas/Thing/properties/data/oneOf/0',
+            ]),
+          );
+          for (final Diagnostic warning in result.diagnostics) {
+            expect(warning.code, 'unreachableOneOfVariant');
+            expect(warning.severity, DiagnosticSeverity.warning);
+            expect(warning.sourceUri!.path, endsWith('/$version.$format'));
+            expect(warning.message, contains('matches only null'));
+          }
           final Map<String, String> files = _files(result);
           baseline ??= files;
           expect(files, baseline);
