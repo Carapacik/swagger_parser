@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 2.5.1
 
-* Warns when a `oneOf` branch matches only null and another branch also
-  matches null. Generation continues. The decoder still rejects ambiguous
-  input. See [Unreachable null variants](GUIDE.md#unreachable-null-variants).
+* Reports `unreachableOneOfVariant` when a `oneOf` branch matches only null
+  and another branch also matches null
+  ([#508](https://github.com/Carapacik/swagger_parser/issues/508)).
+  Generation continues. The decoder still rejects ambiguous input.
+  See [Unreachable null variants](GUIDE.md#unreachable-null-variants).
 
 ## 2.5.0
 
