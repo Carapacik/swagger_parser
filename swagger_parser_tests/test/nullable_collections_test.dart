@@ -65,7 +65,9 @@ void main() {
                       generateValidators: true,
                     ),
                   );
-              expect(result.diagnostics, isEmpty);
+              expect(result.diagnostics.map((diagnostic) => diagnostic.code), [
+                if (version == 'v3_2') 'unreachableOneOfVariant',
+              ]);
               final Map<String, String> files = {
                 for (final file in result.files)
                   file.relativePath: file.content,

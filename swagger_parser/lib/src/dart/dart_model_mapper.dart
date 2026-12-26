@@ -171,6 +171,7 @@ final class _Mapping(final ApiDefinition api, final GenerationConfig config) {
   final declared = <_SchemaUse>{};
   final clientFolders = <String, String>{};
   final diagnostics = <Diagnostic>[];
+  final warnedOneOfVariants = <ReferenceLocation>{};
 
   DartGenerationModel build() {
     _validateFacade();
@@ -414,29 +415,8 @@ final class _Mapping(final ApiDefinition api, final GenerationConfig config) {
     if (members.length != 2) {
       return null;
     }
-    bool isNull(_SchemaUse member) {
-      final _SchemaUse target = _schema(_concrete(member));
-      final List<Object?>? cases = _cases(target);
-      return target.reference == null &&
-          target.definition.value != false &&
-          target.allOf.isEmpty &&
-          target.properties.isEmpty &&
-          !_hasAlternatives(target) &&
-          target.rawFields.keys.every(
-            (key) =>
-                const {'type', 'enum', 'const'}.contains(key) ||
-                _unionAnnotations.contains(key) ||
-                key.startsWith('x-'),
-          ) &&
-          (cases == null
-              ? target.types.length == 1 && target.types.contains('null')
-              : cases.length == 1 &&
-                    cases.single == null &&
-                    (target.types.isEmpty || target.types.contains('null')));
-    }
-
-    final bool first = isNull(members.first);
-    final bool second = isNull(members.last);
+    final bool first = _isNullOnly(_schema(_concrete(members.first)));
+    final bool second = _isNullOnly(_schema(_concrete(members.last)));
     if (first == second) {
       return null;
     }
@@ -455,6 +435,26 @@ final class _Mapping(final ApiDefinition api, final GenerationConfig config) {
       }
     }
     return member;
+  }
+
+  bool _isNullOnly(_SchemaUse target) {
+    final List<Object?>? cases = _cases(target);
+    return target.reference == null &&
+        target.definition.value != false &&
+        target.allOf.isEmpty &&
+        target.properties.isEmpty &&
+        !_hasAlternatives(target) &&
+        target.rawFields.keys.every(
+          (key) =>
+              const {'type', 'enum', 'const'}.contains(key) ||
+              _unionAnnotations.contains(key) ||
+              key.startsWith('x-'),
+        ) &&
+        (cases == null
+            ? target.types.length == 1 && target.types.contains('null')
+            : cases.length == 1 &&
+                  cases.single == null &&
+                  (target.types.isEmpty || target.types.contains('null')));
   }
 
   DartTypeReference _nullableType(DartTypeReference type) => DartTypeReference(

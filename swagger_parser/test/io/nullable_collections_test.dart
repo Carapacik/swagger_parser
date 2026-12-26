@@ -58,7 +58,17 @@ void main() {
         expect(jsonEncode(document.toJson()), before);
         final GenerationResult result = await const SwaggerParserRunner()
             .generate(source);
-        expect(result.diagnostics, isEmpty);
+        if (version == 'v3_1' || version == 'v3_2') {
+          final Diagnostic warning = result.diagnostics.single;
+          expect(warning.code, 'unreachableOneOfVariant');
+          expect(warning.severity, DiagnosticSeverity.warning);
+          expect(
+            warning.documentPath,
+            '/components/schemas/OverlappingNull/oneOf/1',
+          );
+        } else {
+          expect(result.diagnostics, isEmpty);
+        }
         final Map<String, String> files = {
           for (final f in result.files) f.relativePath: f.content,
         };

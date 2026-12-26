@@ -143,6 +143,10 @@ extension on _Mapping {
     if (!_hasAlternatives(target) || _usesDiscriminator(target)) {
       return false;
     }
+    return _matchesNull(target);
+  }
+
+  bool _matchesNull(_SchemaUse target) {
     // Only scalar predicates and composition can reject a JSON null.
     final active = <_SchemaUse>{};
     final memo = <_SchemaUse, bool>{};

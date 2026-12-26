@@ -41,8 +41,9 @@ void main() {
       String folder,
       String fixture,
       GenerationConfig config,
-      String driver,
-    ) async {
+      String driver, {
+      int unreachableVariants = 0,
+    }) async {
       folders.add(folder);
       final GenerationResult result = await const SwaggerParserRunner()
           .generate(
@@ -51,7 +52,10 @@ void main() {
             ),
             config: config,
           );
-      expect(result.diagnostics, isEmpty);
+      expect(
+        result.diagnostics.map((diagnostic) => diagnostic.code),
+        List.filled(unreachableVariants, 'unreachableOneOfVariant'),
+      );
       for (final GeneratedFile file in result.files) {
         await write('$folder/${file.relativePath}', file.content);
       }
@@ -65,8 +69,16 @@ void main() {
         'nullable_unions/v3_1.yaml',
         GenerationConfig(serializer: serializer),
         nullableUnionDriver(folder),
+        unreachableVariants: 5,
       );
     }
+    await generate(
+      'unions_preserve',
+      'nullable_unions/v3_1.yaml',
+      const GenerationConfig(unmatchedUnionValues: UnknownValueMode.preserve),
+      nullableUnionDriver('unions_preserve'),
+      unreachableVariants: 5,
+    );
     for (final HttpClientBackend backend in HttpClientBackend.values) {
       for (final include in [false, true]) {
         for (final defaults in [false, true]) {

@@ -58,6 +58,29 @@ void main() {
     addTearDown(() => root.delete(recursive: true));
   });
 
+  test(
+    'warns about unreachable oneOf branches during generation and check',
+    () async {
+      await copy('nullable_unions/v3_1.yaml', 'api.yaml');
+      for (final check in [false, true]) {
+        final ProcessResult result = await run([
+          if (check) '--check',
+          'api.yaml',
+          '-o',
+          'out',
+        ]);
+        expect(result.exitCode, 0, reason: result.stderr.toString());
+        expect(
+          result.stderr.toString(),
+          contains(
+            'api.yaml#/components/schemas/Thing/properties/data/oneOf/0 '
+            'warning [unreachableOneOfVariant]',
+          ),
+        );
+      }
+    },
+  );
+
   test('reports recoverable fields during generation and check', () async {
     await copy('parameter_styles/path_allow_reserved.yaml', 'api.yaml');
     final File input = file('api.yaml');

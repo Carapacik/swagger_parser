@@ -28,6 +28,7 @@ extension on _Mapping {
         id.allOf.isNotEmpty ||
         id.fields.containsKey('additionalProperties');
     final branches = <DartMatchBranch>[];
+    final nullOnly = <_SchemaUse>[];
     final labels = <String>{};
     final reused = <String>{};
     for (final branch in alternatives) {
@@ -41,6 +42,9 @@ extension on _Mapping {
         );
       }
       final _SchemaUse alternative = _schema(target);
+      if (exclusive && _isNullOnly(alternative)) {
+        nullOnly.add(branch);
+      }
       final Set<String>? types = _conjunctiveTypes(target);
       final String? simpleType =
           types?.where((t) => t != 'null' && t != 'integer').firstOrNull ??
@@ -115,6 +119,12 @@ extension on _Mapping {
         DartMatchBranch(label, matcher, type, implementation: implementation),
       );
     }
+    if (nullOnly.isNotEmpty &&
+        alternatives.where(_matchesNull).take(2).length == 2) {
+      for (final branch in nullOnly) {
+        _warnUnreachableNullVariant(branch.location);
+      }
+    }
     structuralUnions.add(
       DartStructuralUnion(
         name,
@@ -127,6 +137,24 @@ extension on _Mapping {
                     config.unmatchedUnionValues == UnknownValueMode.preserve)
             ? _matcher(id)
             : null,
+      ),
+    );
+  }
+
+  void _warnUnreachableNullVariant(ReferenceLocation location) {
+    // Request and response models can share the same source branch.
+    if (!warnedOneOfVariants.add(location)) {
+      return;
+    }
+    diagnostics.add(
+      Diagnostic(
+        code: 'unreachableOneOfVariant',
+        severity: DiagnosticSeverity.warning,
+        message:
+            'This oneOf branch matches only null. Another branch also '
+            'matches null, so the decoder rejects null.',
+        sourceUri: location.documentUri,
+        documentPath: location.pointer,
       ),
     );
   }
