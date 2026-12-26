@@ -61,6 +61,27 @@ p,h1,h2,h3 {
   justify-content:space-between;
   border-bottom:1px solid var(--line);
 }
+.brand-group {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.parser-version {
+  border:1px solid #c6dfef;
+  border-radius:20px;
+  padding:4px 8px;
+  line-height:1.2;
+  white-space:nowrap;
+  font-size:11px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:#0566a4;
+  background:var(--soft);
+}
+.parser-version:hover {
+  background:#dceffc;
+  text-decoration:none;
+}
 .brand {
   display:flex;
   align-items:center;

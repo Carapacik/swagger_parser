@@ -1,9 +1,14 @@
 import 'dart:io';
 
+import 'package:yaml/yaml.dart';
+
 import 'build_reference.dart';
 
 /// Builds the client-only site without Jaspr code generation.
 Future<void> main() async {
+  final pubspec = File('../swagger_parser/pubspec.yaml');
+  final parser = loadYaml(await pubspec.readAsString()) as YamlMap;
+  final version = parser['version'] as String;
   final output = Directory('build/site');
   if (output.existsSync()) {
     await output.delete(recursive: true);
@@ -16,6 +21,7 @@ Future<void> main() async {
         'compile',
         'js',
         '-O2',
+        if (entry == 'main') '-DSWAGGER_PARSER_VERSION=$version',
         'web/$entry.dart',
         '-o',
         '${output.path}/$entry.dart.js',

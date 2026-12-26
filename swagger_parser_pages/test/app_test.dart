@@ -562,6 +562,22 @@ void main() {
     },
   );
 
+  testClient('links the header version to the parser changelog', (
+    tester,
+  ) async {
+    tester.pumpComponent(const App(parserVersion: '1.2.3'));
+    final web.Element link = web.document.querySelector(
+      'header .parser-version',
+    )!;
+    expect(link.textContent, 'v1.2.3');
+    expect(link.getAttribute('target'), '_blank');
+    expect(web.document.querySelector('footer .parser-version'), isNull);
+    expect(
+      link.getAttribute('href'),
+      'https://github.com/Carapacik/swagger_parser/blob/main/swagger_parser/CHANGELOG.md',
+    );
+  });
+
   testClient('routes header links and logo with browser history', (
     tester,
   ) async {

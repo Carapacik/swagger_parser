@@ -19,6 +19,11 @@ class const App({
 
   /// Static hosting root, with leading and trailing slashes.
   final String basePath = '/',
+
+  /// Parser version from the site build. An empty value hides the version link.
+  final String parserVersion = const String.fromEnvironment(
+    'SWAGGER_PARSER_VERSION',
+  ),
 }) extends StatefulComponent {
   /// Creates the browser application.
   this;
@@ -102,22 +107,37 @@ class _AppState() extends State<App> {
   @override
   Component build(BuildContext context) => div(classes: 'site', [
     header(classes: 'site-header', [
-      a(
-        id: 'home-link',
-        href: _routes.path('generator'),
-        classes: 'brand',
-        events: {
-          'click': (event) => _navigate('generator', event as web.MouseEvent),
-        },
-        [
-          img(
-            src: '${component.basePath}favicon.svg',
-            classes: 'brand-mark',
-            alt: '',
+      div(classes: 'brand-group', [
+        a(
+          id: 'home-link',
+          href: _routes.path('generator'),
+          classes: 'brand',
+          events: {
+            'click': (event) => _navigate('generator', event as web.MouseEvent),
+          },
+          [
+            img(
+              src: '${component.basePath}favicon.svg',
+              classes: 'brand-mark',
+              alt: '',
+            ),
+            const Component.text('swagger_parser'),
+          ],
+        ),
+        if (component.parserVersion.isNotEmpty)
+          a(
+            classes: 'parser-version',
+            href: 'https://github.com/Carapacik/swagger_parser/blob/main/swagger_parser/CHANGELOG.md',
+            attributes: {
+              'target': '_blank',
+              'rel': 'noopener',
+              'title': 'View changelog',
+              'aria-label':
+                  'swagger_parser v${component.parserVersion} changelog',
+            },
+            [Component.text('v${component.parserVersion}')],
           ),
-          const Component.text('swagger_parser'),
-        ],
-      ),
+      ]),
       div(
         classes: 'site-tabs',
         attributes: const {'role': 'tablist', 'aria-label': 'Workspace'},
